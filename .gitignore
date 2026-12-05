@@ -1,0 +1,16 @@
+spike/out/
+__pycache__/
+*.pyc
+build/stage/
+build/work/
+build/dist/
+build/installer/
+build/release/
+.venv/
+.env
+.env.*
+*.log
+library.json
+state.json
+local_scan.json
+docs/03a-spike-steam-resultados.md

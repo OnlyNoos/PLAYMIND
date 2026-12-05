@@ -1,0 +1,1252 @@
+{
+ "_meta": {
+  "version": "0.4.0",
+  "description": "Tabla de correspondencias etiqueta -> dimensiones y atributos (Documento 02, §3). Valores 0..1 = cuánto aporta la etiqueta a cada eje. Borrador inicial: debe recalibrarse con datos reales del spike de Steam.",
+  "dimensions": [
+   "exploracion",
+   "combate",
+   "construccion",
+   "gestion",
+   "narrativa",
+   "supervivencia",
+   "puzle",
+   "competitividad",
+   "cooperacion",
+   "creatividad",
+   "progresion",
+   "relajacion"
+  ],
+  "attributes": [
+   "intensidad",
+   "complejidad",
+   "dificultad",
+   "sesion_larga",
+   "rejugabilidad"
+  ],
+  "modes": [
+   "solo",
+   "coop",
+   "pvp",
+   "online"
+  ],
+  "types": [
+   "game",
+   "demo",
+   "tool",
+   "software",
+   "soundtrack",
+   "unknown"
+  ],
+  "calibration": "Calibrada con la biblioteca real del 26-11-2026: 589 apps, cobertura ponderada del 95 % antes de esta ampliación."
+ },
+ "tags": {
+  "Action": {
+   "combate": 0.7,
+   "intensidad": 0.8
+  },
+  "Adventure": {
+   "exploracion": 0.6,
+   "narrativa": 0.4
+  },
+  "RPG": {
+   "progresion": 0.8,
+   "narrativa": 0.4,
+   "combate": 0.4,
+   "sesion_larga": 0.6,
+   "complejidad": 0.4
+  },
+  "Action RPG": {
+   "combate": 0.7,
+   "progresion": 0.8,
+   "intensidad": 0.6
+  },
+  "JRPG": {
+   "narrativa": 0.7,
+   "progresion": 0.8,
+   "sesion_larga": 0.7
+  },
+  "CRPG": {
+   "narrativa": 0.8,
+   "progresion": 0.7,
+   "complejidad": 0.7,
+   "sesion_larga": 0.8
+  },
+  "Strategy": {
+   "gestion": 0.6,
+   "complejidad": 0.7,
+   "puzle": 0.3
+  },
+  "Grand Strategy": {
+   "gestion": 0.9,
+   "complejidad": 0.9,
+   "sesion_larga": 0.9,
+   "rejugabilidad": 0.7
+  },
+  "4X": {
+   "gestion": 0.8,
+   "exploracion": 0.4,
+   "complejidad": 0.8,
+   "sesion_larga": 0.8,
+   "rejugabilidad": 0.7
+  },
+  "RTS": {
+   "gestion": 0.6,
+   "combate": 0.5,
+   "intensidad": 0.7,
+   "complejidad": 0.7
+  },
+  "Turn-Based": {
+   "intensidad": -0.5,
+   "complejidad": 0.4
+  },
+  "Turn-Based Strategy": {
+   "gestion": 0.6,
+   "combate": 0.4,
+   "complejidad": 0.6,
+   "intensidad": -0.4
+  },
+  "Turn-Based Tactics": {
+   "combate": 0.5,
+   "puzle": 0.4,
+   "complejidad": 0.6,
+   "intensidad": -0.4
+  },
+  "Tactical": {
+   "combate": 0.4,
+   "puzle": 0.3,
+   "complejidad": 0.5
+  },
+  "Simulation": {
+   "gestion": 0.5,
+   "relajacion": 0.3,
+   "sesion_larga": 0.4
+  },
+  "Management": {
+   "gestion": 0.9,
+   "complejidad": 0.5
+  },
+  "City Builder": {
+   "gestion": 0.8,
+   "construccion": 0.8,
+   "creatividad": 0.5,
+   "relajacion": 0.4,
+   "sesion_larga": 0.6,
+   "intensidad": -0.4
+  },
+  "Colony Sim": {
+   "gestion": 0.8,
+   "supervivencia": 0.5,
+   "construccion": 0.6,
+   "rejugabilidad": 0.7,
+   "sesion_larga": 0.7,
+   "complejidad": 0.6
+  },
+  "Base Building": {
+   "construccion": 0.8,
+   "gestion": 0.4
+  },
+  "Building": {
+   "construccion": 0.8,
+   "creatividad": 0.4
+  },
+  "Automation": {
+   "gestion": 0.7,
+   "construccion": 0.7,
+   "puzle": 0.5,
+   "complejidad": 0.7,
+   "sesion_larga": 0.8
+  },
+  "Crafting": {
+   "construccion": 0.6,
+   "progresion": 0.4
+  },
+  "Sandbox": {
+   "creatividad": 0.8,
+   "construccion": 0.6,
+   "exploracion": 0.4,
+   "rejugabilidad": 0.8
+  },
+  "Open World": {
+   "exploracion": 0.9,
+   "sesion_larga": 0.6
+  },
+  "Exploration": {
+   "exploracion": 0.9
+  },
+  "Survival": {
+   "supervivencia": 0.9,
+   "intensidad": 0.4,
+   "progresion": 0.4
+  },
+  "Open World Survival Craft": {
+   "supervivencia": 0.9,
+   "construccion": 0.7,
+   "exploracion": 0.7,
+   "progresion": 0.6,
+   "sesion_larga": 0.7
+  },
+  "Survival Horror": {
+   "supervivencia": 0.7,
+   "intensidad": 0.6,
+   "narrativa": 0.4
+  },
+  "Horror": {
+   "intensidad": 0.6,
+   "narrativa": 0.3
+  },
+  "Psychological Horror": {
+   "narrativa": 0.6,
+   "intensidad": 0.5
+  },
+  "Story Rich": {
+   "narrativa": 0.9
+  },
+  "Visual Novel": {
+   "narrativa": 1.0,
+   "intensidad": -0.6,
+   "relajacion": 0.3
+  },
+  "Interactive Fiction": {
+   "narrativa": 0.9,
+   "intensidad": -0.5
+  },
+  "Choices Matter": {
+   "narrativa": 0.7,
+   "rejugabilidad": 0.3
+  },
+  "Walking Simulator": {
+   "narrativa": 0.7,
+   "exploracion": 0.5,
+   "relajacion": 0.5,
+   "intensidad": -0.6,
+   "dificultad": -0.6
+  },
+  "Atmospheric": {
+   "exploracion": 0.3,
+   "narrativa": 0.3
+  },
+  "Mystery": {
+   "narrativa": 0.6,
+   "puzle": 0.5
+  },
+  "Detective": {
+   "narrativa": 0.6,
+   "puzle": 0.6
+  },
+  "Puzzle": {
+   "puzle": 1.0,
+   "complejidad": 0.4
+  },
+  "Puzzle Platformer": {
+   "puzle": 0.8,
+   "intensidad": 0.3
+  },
+  "Logic": {
+   "puzle": 0.9,
+   "complejidad": 0.5
+  },
+  "Programming": {
+   "puzle": 0.9,
+   "creatividad": 0.4,
+   "complejidad": 0.8
+  },
+  "Point & Click": {
+   "puzle": 0.7,
+   "narrativa": 0.6,
+   "intensidad": -0.5
+  },
+  "Hidden Object": {
+   "puzle": 0.5,
+   "relajacion": 0.6,
+   "intensidad": -0.6
+  },
+  "Platformer": {
+   "intensidad": 0.5,
+   "dificultad": 0.3
+  },
+  "Precision Platformer": {
+   "intensidad": 0.6,
+   "dificultad": 0.9
+  },
+  "Metroidvania": {
+   "exploracion": 0.8,
+   "combate": 0.5,
+   "progresion": 0.7
+  },
+  "Souls-like": {
+   "combate": 0.8,
+   "dificultad": 1.0,
+   "progresion": 0.5,
+   "intensidad": 0.8
+  },
+  "Difficult": {
+   "dificultad": 0.9
+  },
+  "Hack and Slash": {
+   "combate": 0.9,
+   "intensidad": 0.8
+  },
+  "Beat 'em up": {
+   "combate": 0.8,
+   "intensidad": 0.7,
+   "sesion_larga": -0.4
+  },
+  "Fighting": {
+   "combate": 0.8,
+   "competitividad": 0.6,
+   "intensidad": 0.8
+  },
+  "Shooter": {
+   "combate": 0.8,
+   "intensidad": 0.8
+  },
+  "FPS": {
+   "combate": 0.8,
+   "intensidad": 0.8
+  },
+  "Third-Person Shooter": {
+   "combate": 0.8,
+   "intensidad": 0.7
+  },
+  "Looter Shooter": {
+   "combate": 0.8,
+   "progresion": 0.8,
+   "rejugabilidad": 0.6
+  },
+  "Bullet Hell": {
+   "combate": 0.6,
+   "intensidad": 1.0,
+   "dificultad": 0.7,
+   "sesion_larga": -0.5
+  },
+  "Arcade": {
+   "intensidad": 0.6,
+   "sesion_larga": -0.6,
+   "rejugabilidad": 0.5
+  },
+  "Roguelike": {
+   "rejugabilidad": 1.0,
+   "progresion": 0.4,
+   "dificultad": 0.5,
+   "sesion_larga": -0.4
+  },
+  "Roguelite": {
+   "rejugabilidad": 1.0,
+   "progresion": 0.7,
+   "sesion_larga": -0.4
+  },
+  "Action Roguelike": {
+   "combate": 0.8,
+   "rejugabilidad": 1.0,
+   "intensidad": 0.8,
+   "sesion_larga": -0.5
+  },
+  "Deckbuilding": {
+   "puzle": 0.5,
+   "gestion": 0.3,
+   "rejugabilidad": 0.8,
+   "complejidad": 0.5
+  },
+  "Card Game": {
+   "puzle": 0.5,
+   "competitividad": 0.3
+  },
+  "Card Battler": {
+   "puzle": 0.5,
+   "combate": 0.3,
+   "rejugabilidad": 0.6
+  },
+  "Board Game": {
+   "puzle": 0.4,
+   "competitividad": 0.3,
+   "intensidad": -0.4
+  },
+  "Tower Defense": {
+   "gestion": 0.4,
+   "puzle": 0.5
+  },
+  "Stealth": {
+   "puzle": 0.4,
+   "combate": 0.3,
+   "intensidad": 0.4
+  },
+  "Immersive Sim": {
+   "exploracion": 0.7,
+   "puzle": 0.5,
+   "narrativa": 0.5,
+   "creatividad": 0.4
+  },
+  "Life Sim": {
+   "relajacion": 0.7,
+   "gestion": 0.4,
+   "progresion": 0.4,
+   "intensidad": -0.5
+  },
+  "Farming Sim": {
+   "relajacion": 0.8,
+   "gestion": 0.5,
+   "progresion": 0.6,
+   "intensidad": -0.6,
+   "sesion_larga": 0.5,
+   "complejidad": -0.2
+  },
+  "Cozy": {
+   "relajacion": 1.0,
+   "intensidad": -0.8,
+   "dificultad": -0.6,
+   "complejidad": -0.5
+  },
+  "Relaxing": {
+   "relajacion": 1.0,
+   "intensidad": -0.7,
+   "dificultad": -0.5,
+   "complejidad": -0.4
+  },
+  "Casual": {
+   "relajacion": 0.6,
+   "complejidad": -0.6,
+   "dificultad": -0.6,
+   "sesion_larga": -0.4
+  },
+  "Family Friendly": {
+   "relajacion": 0.4,
+   "dificultad": -0.4
+  },
+  "Cute": {
+   "relajacion": 0.3
+  },
+  "Wholesome": {
+   "relajacion": 0.6
+  },
+  "Creative": {
+   "creatividad": 0.9
+  },
+  "Level Editor": {
+   "creatividad": 0.8
+  },
+  "Physics": {
+   "puzle": 0.3,
+   "creatividad": 0.3
+  },
+  "Racing": {
+   "competitividad": 0.5,
+   "intensidad": 0.7,
+   "sesion_larga": -0.4
+  },
+  "Driving": {
+   "intensidad": 0.4,
+   "relajacion": 0.2
+  },
+  "Sports": {
+   "competitividad": 0.6,
+   "intensidad": 0.6
+  },
+  "Rhythm": {
+   "intensidad": 0.6,
+   "sesion_larga": -0.6,
+   "rejugabilidad": 0.5
+  },
+  "Music": {
+   "relajacion": 0.2
+  },
+  "Space": {
+   "exploracion": 0.5
+  },
+  "Space Sim": {
+   "exploracion": 0.7,
+   "gestion": 0.4,
+   "complejidad": 0.7,
+   "sesion_larga": 0.7
+  },
+  "Flight": {
+   "complejidad": 0.5,
+   "exploracion": 0.3
+  },
+  "Economy": {
+   "gestion": 0.8,
+   "complejidad": 0.5
+  },
+  "Trading": {
+   "gestion": 0.6
+  },
+  "Loot": {
+   "progresion": 0.7
+  },
+  "Character Customization": {
+   "creatividad": 0.4,
+   "progresion": 0.2
+  },
+  "Replay Value": {
+   "rejugabilidad": 0.7
+  },
+  "Procedural Generation": {
+   "rejugabilidad": 0.7,
+   "exploracion": 0.4
+  },
+  "Linear": {
+   "rejugabilidad": -0.6,
+   "exploracion": -0.4
+  },
+  "Short": {
+   "sesion_larga": -0.6,
+   "rejugabilidad": -0.3
+  },
+  "Massive Multiplayer": {
+   "competitividad": 0.3,
+   "cooperacion": 0.5,
+   "progresion": 0.8,
+   "sesion_larga": 0.9,
+   "rejugabilidad": 0.6
+  },
+  "MMORPG": {
+   "progresion": 0.9,
+   "cooperacion": 0.5,
+   "sesion_larga": 0.9,
+   "rejugabilidad": 0.6
+  },
+  "Co-op": {
+   "cooperacion": 0.9
+  },
+  "Online Co-Op": {
+   "cooperacion": 0.9
+  },
+  "Local Co-Op": {
+   "cooperacion": 0.8
+  },
+  "Team-Based": {
+   "cooperacion": 0.6,
+   "competitividad": 0.5
+  },
+  "PvP": {
+   "competitividad": 1.0,
+   "intensidad": 0.6,
+   "rejugabilidad": 0.8
+  },
+  "Competitive": {
+   "competitividad": 1.0,
+   "intensidad": 0.6,
+   "rejugabilidad": 0.8
+  },
+  "eSports": {
+   "competitividad": 1.0,
+   "intensidad": 0.8,
+   "dificultad": 0.6,
+   "rejugabilidad": 0.9
+  },
+  "Battle Royale": {
+   "competitividad": 0.9,
+   "combate": 0.8,
+   "supervivencia": 0.4,
+   "intensidad": 0.8,
+   "rejugabilidad": 0.9
+  },
+  "MOBA": {
+   "competitividad": 1.0,
+   "cooperacion": 0.5,
+   "complejidad": 0.7,
+   "intensidad": 0.8,
+   "rejugabilidad": 0.9
+  },
+  "Hero Shooter": {
+   "competitividad": 0.8,
+   "combate": 0.8,
+   "cooperacion": 0.4,
+   "rejugabilidad": 0.8
+  },
+  "Party Game": {
+   "competitividad": 0.5,
+   "relajacion": 0.4,
+   "sesion_larga": -0.6
+  },
+  "Singleplayer": {},
+  "Multiplayer": {},
+  "Great Soundtrack": {},
+  "Indie": {},
+  "Early Access": {},
+  "Free to Play": {},
+  "Massively Multiplayer": {
+   "cooperacion": 0.4,
+   "progresion": 0.7,
+   "sesion_larga": 0.9,
+   "rejugabilidad": 0.6
+  },
+  "Single-player": {},
+  "Multi-player": {},
+  "Online Co-op": {
+   "cooperacion": 0.9
+  },
+  "LAN Co-op": {
+   "cooperacion": 0.8
+  },
+  "Shared/Split Screen Co-op": {
+   "cooperacion": 0.8
+  },
+  "Shared/Split Screen": {},
+  "Online PvP": {
+   "competitividad": 0.9,
+   "rejugabilidad": 0.7
+  },
+  "LAN PvP": {
+   "competitividad": 0.8
+  },
+  "Shared/Split Screen PvP": {
+   "competitividad": 0.7
+  },
+  "MMO": {
+   "progresion": 0.7,
+   "sesion_larga": 0.9
+  },
+  "Cross-Platform Multiplayer": {},
+  "Steam Achievements": {},
+  "Full controller support": {},
+  "Partial Controller Support": {},
+  "Steam Cloud": {},
+  "Steam Trading Cards": {},
+  "Steam Workshop": {
+   "creatividad": 0.3,
+   "rejugabilidad": 0.4
+  },
+  "In-App Purchases": {},
+  "Remote Play Together": {
+   "cooperacion": 0.3
+  },
+  "Family Sharing": {},
+  "Steam Leaderboards": {
+   "competitividad": 0.3
+  },
+  "VR Supported": {},
+  "VR Only": {},
+  "Includes level editor": {
+   "creatividad": 0.6
+  },
+  "PvE": {
+   "cooperacion": 0.4,
+   "combate": 0.4
+  },
+  "Squad": {
+   "cooperacion": 0.3,
+   "gestion": 0.2
+  },
+  "Party-Based RPG": {
+   "progresion": 0.6,
+   "gestion": 0.3,
+   "narrativa": 0.4
+  },
+  "Dungeon Crawler": {
+   "combate": 0.7,
+   "exploracion": 0.5,
+   "progresion": 0.6,
+   "rejugabilidad": 0.5
+  },
+  "Turn-Based Combat": {
+   "combate": 0.5,
+   "intensidad": -0.5,
+   "complejidad": 0.4
+  },
+  "Real-Time with Pause": {
+   "combate": 0.4,
+   "complejidad": 0.6,
+   "gestion": 0.3
+  },
+  "Real Time Tactics": {
+   "combate": 0.5,
+   "gestion": 0.4,
+   "complejidad": 0.6
+  },
+  "Wargame": {
+   "gestion": 0.6,
+   "combate": 0.4,
+   "complejidad": 0.8
+  },
+  "Hex Grid": {
+   "complejidad": 0.4
+  },
+  "Resource Management": {
+   "gestion": 0.8
+  },
+  "Time Management": {
+   "gestion": 0.6,
+   "intensidad": 0.3
+  },
+  "Political": {
+   "gestion": 0.4,
+   "narrativa": 0.3
+  },
+  "Military": {
+   "combate": 0.4
+  },
+  "War": {
+   "combate": 0.5
+  },
+  "Zombies": {
+   "supervivencia": 0.4,
+   "combate": 0.4
+  },
+  "Post-apocalyptic": {
+   "supervivencia": 0.4,
+   "exploracion": 0.3
+  },
+  "Mechs": {
+   "combate": 0.5
+  },
+  "Vehicular Combat": {
+   "combate": 0.6,
+   "intensidad": 0.6
+  },
+  "Destruction": {
+   "intensidad": 0.4,
+   "creatividad": 0.2
+  },
+  "Parkour": {
+   "intensidad": 0.6,
+   "exploracion": 0.3
+  },
+  "Mining": {
+   "construccion": 0.4,
+   "progresion": 0.4
+  },
+  "Underwater": {
+   "exploracion": 0.5
+  },
+  "Fishing": {
+   "relajacion": 0.7,
+   "intensidad": -0.5
+  },
+  "Cooking": {
+   "gestion": 0.4,
+   "relajacion": 0.3
+  },
+  "Hunting": {
+   "supervivencia": 0.3,
+   "exploracion": 0.3
+  },
+  "Dating Sim": {
+   "narrativa": 0.8,
+   "intensidad": -0.6
+  },
+  "Romance": {
+   "narrativa": 0.5
+  },
+  "Multiple Endings": {
+   "narrativa": 0.5,
+   "rejugabilidad": 0.4
+  },
+  "Sokoban": {
+   "puzle": 0.9
+  },
+  "Match 3": {
+   "puzle": 0.6,
+   "relajacion": 0.5,
+   "complejidad": -0.5
+  },
+  "Word Game": {
+   "puzle": 0.7
+  },
+  "Trivia": {
+   "puzle": 0.4,
+   "competitividad": 0.3
+  },
+  "Education": {
+   "puzle": 0.3,
+   "intensidad": -0.5
+  },
+  "Clicker": {
+   "progresion": 0.8,
+   "relajacion": 0.5,
+   "complejidad": -0.5,
+   "intensidad": -0.6
+  },
+  "Idler": {
+   "progresion": 0.8,
+   "relajacion": 0.6,
+   "intensidad": -0.7
+  },
+  "Incremental": {
+   "progresion": 0.9,
+   "gestion": 0.4
+  },
+  "Trading Card Game": {
+   "puzle": 0.5,
+   "competitividad": 0.5,
+   "rejugabilidad": 0.7
+  },
+  "Auto Battler": {
+   "gestion": 0.5,
+   "competitividad": 0.5,
+   "rejugabilidad": 0.8
+  },
+  "Extraction Shooter": {
+   "combate": 0.8,
+   "supervivencia": 0.5,
+   "competitividad": 0.6,
+   "dificultad": 0.7
+  },
+  "Boomer Shooter": {
+   "combate": 0.9,
+   "intensidad": 0.9
+  },
+  "Arena Shooter": {
+   "combate": 0.8,
+   "competitividad": 0.6,
+   "intensidad": 0.9
+  },
+  "Twin Stick Shooter": {
+   "combate": 0.8,
+   "intensidad": 0.8
+  },
+  "Shoot 'Em Up": {
+   "combate": 0.7,
+   "intensidad": 0.9,
+   "sesion_larga": -0.5
+  },
+  "Character Action Game": {
+   "combate": 0.9,
+   "intensidad": 0.8,
+   "dificultad": 0.5
+  },
+  "Spectacle fighter": {
+   "combate": 0.9,
+   "intensidad": 0.8
+  },
+  "Combat": {
+   "combate": 0.6
+  },
+  "Swordplay": {
+   "combate": 0.6
+  },
+  "Martial Arts": {
+   "combate": 0.6
+  },
+  "Grid-Based Movement": {
+   "puzle": 0.3,
+   "intensidad": -0.3
+  },
+  "Investigation": {
+   "puzle": 0.6,
+   "narrativa": 0.6
+  },
+  "Conversation": {
+   "narrativa": 0.6
+  },
+  "Lore-Rich": {
+   "narrativa": 0.6,
+   "exploracion": 0.3
+  },
+  "Emotional": {
+   "narrativa": 0.6
+  },
+  "Nonlinear": {
+   "exploracion": 0.4,
+   "rejugabilidad": 0.3
+  },
+  "Time Travel": {
+   "narrativa": 0.3
+  },
+  "Roguevania": {
+   "exploracion": 0.6,
+   "combate": 0.6,
+   "rejugabilidad": 0.9
+  },
+  "Action-Adventure": {
+   "combate": 0.5,
+   "exploracion": 0.6
+  },
+  "Third Person": {},
+  "First-Person": {},
+  "Isometric": {},
+  "Top-Down": {},
+  "Side Scroller": {},
+  "2D": {},
+  "3D": {},
+  "2.5D": {},
+  "Pixel Graphics": {},
+  "Anime": {},
+  "Cartoony": {},
+  "Hand-drawn": {},
+  "Stylized": {},
+  "Realistic": {},
+  "Fantasy": {},
+  "Dark Fantasy": {},
+  "Sci-fi": {},
+  "Cyberpunk": {},
+  "Historical": {},
+  "Medieval": {},
+  "Futuristic": {},
+  "Dark": {},
+  "Funny": {},
+  "Comedy": {},
+  "Minimalist": {},
+  "Female Protagonist": {},
+  "Colorful": {},
+  "Classic": {},
+  "Retro": {},
+  "Old School": {},
+  "Narration": {
+   "narrativa": 0.3
+  },
+  "Gore": {},
+  "Violent": {},
+  "Nudity": {},
+  "Mature": {},
+  "Sexual Content": {},
+  "Controller": {},
+  "Moddable": {
+   "creatividad": 0.3,
+   "rejugabilidad": 0.4
+  },
+  "Masterpiece": {},
+  "Beautiful": {},
+  "Addictive": {
+   "rejugabilidad": 0.3
+  },
+  "Inventory Management": {
+   "gestion": 0.4
+  },
+  "Heist": {
+   "puzle": 0.3,
+   "cooperacion": 0.4
+  },
+  "Tabletop": {
+   "puzle": 0.3,
+   "intensidad": -0.4
+  },
+  "Chess": {
+   "puzle": 0.8,
+   "competitividad": 0.6,
+   "intensidad": -0.5
+  },
+  "Mythology": {},
+  "Lovecraftian": {},
+  "Supernatural": {},
+  "Thriller": {
+   "intensidad": 0.4,
+   "narrativa": 0.3
+  },
+  "Crime": {},
+  "Noir": {},
+  "Philosophical": {
+   "narrativa": 0.4
+  },
+  "Dystopian": {},
+  "Alternate History": {},
+  "Aliens": {},
+  "Robots": {},
+  "Dragons": {},
+  "Magic": {},
+  "Pirates": {},
+  "Vikings": {},
+  "Western": {},
+  "Ninja": {},
+  "Soundtrack": {},
+  "Utilities": {},
+  "Software": {},
+  "Game Development": {
+   "creatividad": 0.6
+  },
+  "Creature Collector": {
+   "progresion": 0.8,
+   "exploracion": 0.4,
+   "gestion": 0.3,
+   "sesion_larga": 0.5
+  },
+  "Tactical RPG": {
+   "combate": 0.5,
+   "puzle": 0.4,
+   "progresion": 0.6,
+   "complejidad": 0.6,
+   "intensidad": -0.4
+  },
+  "Capitalism": {
+   "gestion": 0.6
+  },
+  "God Game": {
+   "gestion": 0.6,
+   "creatividad": 0.6,
+   "construccion": 0.4
+  },
+  "Agriculture": {
+   "gestion": 0.4,
+   "relajacion": 0.5
+  },
+  "Bullet Heaven": {
+   "combate": 0.7,
+   "progresion": 0.7,
+   "rejugabilidad": 0.9,
+   "sesion_larga": -0.5,
+   "complejidad": -0.3
+  },
+  "Top-Down Shooter": {
+   "combate": 0.8,
+   "intensidad": 0.7
+  },
+  "Choose Your Own Adventure": {
+   "narrativa": 0.9,
+   "intensidad": -0.5,
+   "rejugabilidad": 0.3
+  },
+  "Episodic": {
+   "narrativa": 0.5
+  },
+  "Naval Combat": {
+   "combate": 0.6
+  },
+  "Naval": {},
+  "Typing": {
+   "puzle": 0.3,
+   "intensidad": 0.4
+  },
+  "Cinematic": {
+   "narrativa": 0.5
+  },
+  "Psychological": {
+   "narrativa": 0.4
+  },
+  "Gambling": {
+   "rejugabilidad": 0.4
+  },
+  "Collectathon": {
+   "exploracion": 0.7,
+   "progresion": 0.5,
+   "relajacion": 0.3
+  },
+  "Trains": {
+   "gestion": 0.4,
+   "relajacion": 0.3
+  },
+  "Desktop Companion": {
+   "relajacion": 0.5
+  },
+  "Villain Protagonist": {},
+  "Superhero": {},
+  "Vampires": {},
+  "Cats": {},
+  "Artificial Intelligence": {},
+  "Memes": {},
+  "Dwarves": {},
+  "Modern": {},
+  "Assassins": {},
+  "Dark Comedy": {},
+  "Dark Humor": {},
+  "Dinosaurs": {},
+  "Horses": {},
+  "Silent Protagonist": {},
+  "Design & Illustration": {},
+  "Animation & Modeling": {},
+  "Video Production": {},
+  "Audio Production": {},
+  "Photo Editing": {},
+  "Web Publishing": {},
+  "Software Training": {},
+  "Local Multiplayer": {
+   "competitividad": 0.4,
+   "cooperacion": 0.4,
+   "sesion_larga": -0.3
+  },
+  "3D Platformer": {
+   "exploracion": 0.4,
+   "intensidad": 0.5
+  },
+  "2D Platformer": {
+   "intensidad": 0.5
+  },
+  "Fast-Paced": {
+   "intensidad": 0.9
+  },
+  "Co-op Campaign": {
+   "cooperacion": 0.8,
+   "narrativa": 0.3
+  },
+  "VR": {},
+  "2D Fighter": {
+   "combate": 0.8,
+   "competitividad": 0.6,
+   "intensidad": 0.8
+  },
+  "3D Fighter": {
+   "combate": 0.8,
+   "competitividad": 0.6,
+   "intensidad": 0.8
+  },
+  "4 Player Local": {
+   "cooperacion": 0.3,
+   "competitividad": 0.3
+  },
+  "Split Screen": {
+   "cooperacion": 0.3
+  },
+  "Remake": {},
+  "Reboot": {},
+  "Strategy RPG": {
+   "progresion": 0.6,
+   "gestion": 0.4,
+   "combate": 0.4,
+   "complejidad": 0.6,
+   "intensidad": -0.3
+  },
+  "Automobile Sim": {
+   "complejidad": 0.5,
+   "relajacion": 0.2
+  },
+  "Comic Book": {},
+  "Class-Based": {
+   "competitividad": 0.3,
+   "cooperacion": 0.3
+  },
+  "Demons": {},
+  "LGBTQ+": {},
+  "Escape Room": {
+   "puzle": 0.9
+  },
+  "World War II": {
+   "combate": 0.3
+  },
+  "Musou": {
+   "combate": 1.0,
+   "intensidad": 0.8,
+   "dificultad": -0.4
+  },
+  "Cartoon": {},
+  "Roguelike Deckbuilder": {
+   "puzle": 0.5,
+   "gestion": 0.3,
+   "rejugabilidad": 1.0,
+   "complejidad": 0.5
+  },
+  "Nostalgia": {},
+  "Steampunk": {},
+  "Gun Customization": {
+   "progresion": 0.4,
+   "combate": 0.4
+  },
+  "Voxel": {},
+  "1980s": {},
+  "1990's": {},
+  "Nature": {
+   "exploracion": 0.3,
+   "relajacion": 0.3
+  },
+  "Quick-Time Events": {
+   "narrativa": 0.3
+  },
+  "Combat Racing": {
+   "combate": 0.5,
+   "competitividad": 0.5,
+   "intensidad": 0.8
+  },
+  "Based On A Novel": {
+   "narrativa": 0.5
+  },
+  "Perma Death": {
+   "dificultad": 0.7,
+   "rejugabilidad": 0.5
+  },
+  "Surreal": {},
+  "Social Deduction": {
+   "competitividad": 0.7,
+   "cooperacion": 0.3
+  },
+  "Medical Sim": {
+   "gestion": 0.4,
+   "complejidad": 0.5
+  },
+  "Mod": {},
+  "Runner": {
+   "intensidad": 0.7,
+   "sesion_larga": -0.6
+  },
+  "Dystopian ": {}
+ },
+ "mode_tags": {
+  "Singleplayer": "solo",
+  "Co-op": "coop",
+  "Online Co-Op": "coop",
+  "Local Co-Op": "coop",
+  "PvP": "pvp",
+  "Competitive": "pvp",
+  "eSports": "pvp",
+  "Battle Royale": "pvp",
+  "MOBA": "pvp",
+  "Hero Shooter": "pvp",
+  "Fighting": "pvp",
+  "Massive Multiplayer": "online",
+  "MMORPG": "online",
+  "Single-player": "solo",
+  "Online Co-op": "coop",
+  "LAN Co-op": "coop",
+  "Shared/Split Screen Co-op": "coop",
+  "Online PvP": "pvp",
+  "LAN PvP": "pvp",
+  "Shared/Split Screen PvP": "pvp",
+  "MMO": "online",
+  "Massively Multiplayer": "online",
+  "Arena Shooter": "pvp",
+  "Extraction Shooter": "pvp",
+  "Auto Battler": "pvp",
+  "Local Multiplayer": "coop",
+  "Co-op Campaign": "coop",
+  "4 Player Local": "coop",
+  "Split Screen": "coop",
+  "2D Fighter": "pvp",
+  "3D Fighter": "pvp",
+  "Social Deduction": "pvp"
+ },
+ "content_rules": {
+  "_doc": "§6.2. Descriptores de contenido de Steam (a verificar en el spike): 3 = contenido sexual solo para adultos. Las etiquetas solo cuentan si están entre las N más votadas: así no se excluye un juego convencional que tiene una escena de sexo.",
+  "exclude_descriptors": [
+   3
+  ],
+  "exclude_tags": {
+   "tags": [
+    "Hentai",
+    "NSFW"
+   ],
+   "top_n": 10
+  },
+  "review_tags": {
+   "tags": [
+    "Sexual Content",
+    "Nudity"
+   ],
+   "top_n": 3
+  }
+ },
+ "q_ignore": {
+  "_doc": "§4.5: etiquetas de las que NO se aprende afinidad (contenido, modos y metadatos de la tienda). Siguen contando para dimensiones, modos y filtros.",
+  "tags": [
+   "Sexual Content",
+   "Nudity",
+   "Mature",
+   "Gore",
+   "Violent",
+   "NSFW",
+   "Hentai",
+   "Singleplayer",
+   "Single-player",
+   "Multiplayer",
+   "Multi-player",
+   "Steam Achievements",
+   "Full controller support",
+   "Partial Controller Support",
+   "Steam Cloud",
+   "Steam Trading Cards",
+   "In-App Purchases",
+   "Family Sharing",
+   "Steam Leaderboards",
+   "Cross-Platform Multiplayer",
+   "Remote Play Together",
+   "Controller",
+   "Indie",
+   "Early Access",
+   "Free to Play",
+   "Great Soundtrack",
+   "Masterpiece",
+   "Beautiful",
+   "Addictive",
+   "Classic",
+   "Steam Workshop",
+   "VR Supported",
+   "Shared/Split Screen",
+   "Includes level editor"
+  ]
+ }
+}

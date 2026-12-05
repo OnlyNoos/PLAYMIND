@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYMIND</title>
+<link rel="icon" type="image/png" href="art/icono-mesa-64.png">
+<link rel="stylesheet" href="app.css">
+<link rel="preload" as="image" href="art/reino-del-tablero.webp">
+</head>
+<body>
+<svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><rect x="7.5" y="3.5" width="13" height="17" rx="2"/><path d="M5 5.5 3.2 6a2 2 0 0 0-1.4 2.4l2.7 12a2 2 0 0 0 2.4 1.5l.8-.2M14 8l2.7 4-2.7 4-2.7-4z"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><circle cx="12" cy="13.5" r="2"/><path d="M9.5 2.5h5L12 7zM12 15.5v6M4 13.5h6m4 0h6M6.3 7.8l4.3 4.3m2.8 2.8 4.3 4.3m0-11.4-4.3 4.3m-2.8 2.8-4.3 4.3"/></symbol>
+  <symbol id="i-mood" viewBox="0 0 24 24"><path d="M12 21S3.5 16 3 10a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c-.5 6-9 11-9 11Z"/><path d="M3.3 12.5H8l1.5-2.5 2.4 5 1.8-2.5H21"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="7" y="4" width="4" height="16" rx="1"/><path d="m14 4 3.5-.8L21 19l-3.5.8zM3 16h8"/></symbol>
+  <symbol id="i-profile" viewBox="0 0 24 24"><path d="m12 2.8 8.7 5v8.4l-8.7 5-8.7-5V7.8z"/><path d="M8 16.5c1.2-2.4 6.8-2.4 8 0"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4.5 0 6 12 11 12h4m-3-3 3 3-3 3M3 18h3c4.5 0 6-12 11-12h4m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true"></div>
+
+<aside class="rail">
+  <div class="brand">
+    <span class="brand-mark"><img src="art/icono-mesa-64.png" width="64" height="64" alt=""></span>
+    <div>
+      <div class="logo">PLAY<b>MIND</b></div>
+    </div>
+  </div>
+  <nav aria-label="Secciones">
+    <button class="nav on" data-view="decide" aria-controls="view-decide" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg>Decidir</button>
+    <button class="nav" data-view="roulette" aria-controls="view-roulette"><svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg>Ruleta</button>
+    <button class="nav" data-view="mood" aria-controls="view-mood"><svg class="icon" aria-hidden="true"><use href="#i-mood"/></svg>Mood</button>
+    <button class="nav" data-view="library" aria-controls="view-library"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg>Biblioteca</button>
+    <button class="nav" data-view="profile" aria-controls="view-profile"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Tu perfil</button>
+    <button class="nav" data-view="settings" aria-controls="view-settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Ajustes</button>
+  </nav>
+  <div class="companion">
+    <div class="mindy-stage"><img class="mindy" src="art/mindy.webp" width="400" height="400" alt=""></div>
+    <div class="dialogue">
+      <div class="speaker">MINDY</div>
+      <p class="bubble" id="bubble" aria-live="polite">Barajando tu biblioteca…</p>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <!-- DECIDIR -->
+  <section class="view on" id="view-decide" aria-labelledby="h-decide">
+    <header class="hero hero-main">
+      <div class="hero-copy">
+        <h1 id="h-decide" class="title">¿A qué<br class="hero-break"> jugamos <em>hoy?</em></h1>
+        <p class="sub" id="decide-sub">Tres cartas de tu biblioteca para elegir tu próxima partida.</p>
+      </div>
+    </header>
+    <div class="quick" role="group" aria-label="Ajustes rápidos de la mano">
+      <span class="q-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Tiempo disponible</span>
+      <div class="filters" id="q-time">
+        <button class="chip on" data-min="" aria-pressed="true">Lo que surja</button>
+        <button class="chip" data-min="30" aria-pressed="false">30 min</button>
+        <button class="chip" data-min="60" aria-pressed="false">1 hora</button>
+        <button class="chip" data-min="180" aria-pressed="false">Toda la tarde</button>
+      </div>
+      <label class="toggle mini" title="Limita esta mano a juegos instalados y a tu tiempo disponible"><input type="checkbox" id="q-installed"><span>Jugar ya</span></label>
+    </div>
+    <p class="clock-note" id="clock-note" hidden></p>
+    <div class="played-strip"><div id="continue"></div><div id="session-feedback" hidden></div></div>
+    <div class="hand-heading">
+      <h2>Tu mano</h2>
+      <div class="deal-bar">
+        <div class="shoe" id="shoe" aria-hidden="true" title="El mazo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="btn redial" id="reroll" aria-describedby="reroll-hint"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Otra mano</button>
+      </div>
+    </div>
+    <div class="table" id="hand" aria-live="polite"></div>
+    <p class="hint hand-note" id="reroll-hint">Otra mano busca coincidencias distintas dentro de tus gustos.</p>
+    <ul class="notices" id="notices"></ul>
+  </section>
+
+  <!-- RULETA -->
+  <section class="view" id="view-roulette" aria-labelledby="h-roul">
+    <header class="hero">
+      <h1 id="h-roul" class="title">La ruleta</h1>
+      <p class="sub">Juegos que te pueden gustar, todos con la misma probabilidad.</p>
+    </header>
+    <div class="roulette">
+      <div class="wheel-wrap">
+        <svg id="wheel" viewBox="-270 -280 540 550" role="img" aria-label="Ruleta de juegos">
+          <circle r="254" class="wheel-outer"/>
+          <circle r="247" class="wheel-trim"/>
+          <g id="wheel-rot"></g>
+          <circle r="60" class="hub-trim"/>
+          <circle r="54" class="hub"/>
+          <image href="art/mindy.webp" x="-43" y="-43" width="86" height="86"/>
+          <polygon class="pointer" points="0,-222 -20,-268 20,-268"/>
+        </svg>
+      </div>
+      <div class="wheel-side">
+        <div class="filters" role="group" aria-label="Casillas">
+          <button class="chip" data-n="6" aria-pressed="false">6 casillas</button>
+          <button class="chip on" data-n="8" aria-pressed="true">8 casillas</button>
+          <label class="toggle mini" title="Limita esta ruleta a juegos que puedes abrir"><input type="checkbox" id="w-installed"><span>Jugar ya</span></label>
+        </div>
+        <div class="spin-row">
+          <button class="btn big" id="spin">Girar</button>
+          <button class="linkbtn on-dark" id="reload-wheel">Otros candidatos</button>
+          <button class="linkbtn on-dark" id="wheel-sound" aria-pressed="true">Sonido: sí</button>
+        </div>
+        <p class="hint" id="spin-hint">Pulsa Girar y, cuando quieras, Para. La frenada es aleatoria.</p>
+        <div id="wheel-result" aria-live="polite"></div>
+        <h2>En la ruleta</h2>
+        <ol class="wheel-list" id="wheel-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOOD -->
+  <section class="view" id="view-mood" aria-labelledby="h-mood">
+    <header class="hero">
+      <h1 id="h-mood" class="title">¿Cómo vienes hoy?</h1>
+      <p class="sub">Ajusta tu energía, tu tiempo y las ganas que tienes de pensar.</p>
+    </header>
+    <div class="mood-layout">
+    <form class="mood" id="mood-form">
+      <fieldset class="mood-presets"><legend>Punto de partida</legend>
+        <button class="chip" type="button" data-preset="descanso" aria-pressed="false">Bajar revoluciones</button>
+        <button class="chip" type="button" data-preset="reto" aria-pressed="false">Un reto</button>
+        <button class="chip" type="button" data-preset="amigos" aria-pressed="false">Con amigos</button>
+        <button class="chip" type="button" data-preset="descubrir" aria-pressed="false">Descubrir algo</button>
+      </fieldset>
+      <div class="mood-sliders">
+      <label class="slider"><span class="slider-heading">Energía <output aria-hidden="true">5</output></span>
+        <input type="range" min="0" max="10" value="5" name="energia">
+        <span class="ends"><i>Agotado</i><i>A tope</i></span></label>
+      <label class="slider"><span class="slider-heading">Ganas de pensar <output aria-hidden="true">5</output></span>
+        <input type="range" min="0" max="10" value="5" name="concentracion">
+        <span class="ends"><i>Cerebro apagado</i><i>Modo ajedrez</i></span></label>
+      </div>
+      <fieldset><legend>Tiempo</legend>
+        <label class="chip"><input type="radio" name="minutos" value="30">30 min</label>
+        <label class="chip"><input type="radio" name="minutos" value="60" checked>1 hora</label>
+        <label class="chip"><input type="radio" name="minutos" value="180">Toda la tarde</label>
+      </fieldset>
+      <fieldset><legend>Compañía</legend>
+        <label class="chip"><input type="radio" name="social" value="" checked>Me da igual</label>
+        <label class="chip"><input type="radio" name="social" value="solo">Solo</label>
+        <label class="chip"><input type="radio" name="social" value="coop">Cooperativo</label>
+        <label class="chip"><input type="radio" name="social" value="pvp">Competir</label>
+      </fieldset>
+      <fieldset><legend>Qué te apetece</legend>
+        <label class="chip"><input type="radio" name="familiaridad" value="" checked>Me da igual</label>
+        <label class="chip"><input type="radio" name="familiaridad" value="nuevo">Algo nuevo</label>
+        <label class="chip"><input type="radio" name="familiaridad" value="conocido">Algo conocido</label>
+        <label class="chip"><input type="radio" name="familiaridad" value="sorpresa">Sorpréndeme</label>
+      </fieldset>
+      <label class="toggle mini mood-ready"><input type="checkbox" name="ready_only"><span>Jugar ya con un juego instalado</span></label>
+      <button class="btn big" type="submit">Repartir según mi ánimo</button>
+    </form>
+    <div class="mood-illustration" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- BIBLIOTECA -->
+  <section class="view" id="view-library" aria-labelledby="h-lib">
+    <header class="hero">
+      <h1 id="h-lib" class="title">Tu biblioteca</h1>
+      <p class="sub" id="lib-sub"></p>
+    </header>
+    <div class="lib-tools">
+      <div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="lib-q" placeholder="Buscar un juego" aria-label="Buscar un juego"></div>
+      <div class="filters" role="group" aria-label="Filtrar">
+        <button class="chip on" data-f="all" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="unplayed" aria-pressed="false">Sin empezar</button>
+        <button class="chip" data-f="installed" aria-pressed="false">Instalados</button>
+        <button class="chip" data-f="favorite" aria-pressed="false">Favoritos</button>
+        <button class="chip" data-f="saved" aria-pressed="false">Guardados</button>
+        <button class="chip" data-f="blocked" aria-pressed="false">Bloqueados</button>
+      </div>
+    </div>
+    <p class="library-count" id="lib-count" aria-live="polite"></p>
+    <div class="grid" id="lib-grid"></div>
+    <button class="btn ghost" id="lib-more" hidden>Ver más</button>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="view" id="view-profile" aria-labelledby="h-prof">
+    <header class="hero">
+      <h1 id="h-prof" class="title">Lo que sé de ti</h1>
+      <p class="sub" id="prof-sub"></p>
+    </header>
+    <div class="profile">
+      <div class="radar-wrap"><h2>Mapa de tus gustos</h2><svg id="radar" viewBox="-235 -178 470 356" role="img" aria-label="Mapa de tus gustos"></svg></div>
+      <div class="prof-side">
+        <h2>Tu alta baraja</h2>
+        <p class="small" id="favs-sub">Tus favoritos pesan más que cualquier otra cosa.</p>
+        <div class="tags" id="favs"></div>
+        <h2>Horas que cuentan</h2>
+        <div class="tags" id="most-played"></div>
+        <h2>Colecciones que aportan al perfil</h2>
+        <div class="tags" id="taste-collections"></div>
+        <h2>Corazonadas</h2>
+        <p class="small">Puede que te gusten aunque aún no lo sepas: es lo que juega la gente con tus mismos favoritos.</p>
+        <div class="tags" id="hunches"></div>
+        <p class="small" id="momentum" hidden></p>
+        <h2>Te tiran</h2><div class="tags" id="likes"></div>
+        <h2>Te tiran menos</h2><div class="tags" id="dislikes"></div>
+      </div>
+      <div class="pref-panel">
+        <h2>Ajusta a mano</h2>
+        <p class="small">Si el mapa se equivoca, díselo. Tus palabras pesan más que tus horas.</p>
+        <div id="prefs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-settings" aria-labelledby="h-set">
+    <header class="hero">
+      <h1 id="h-set" class="title">Ajustes</h1>
+    </header>
+    <div class="settings">
+      <div class="panel">
+        <h2>Qué recomiendo</h2>
+        <label class="toggle"><input type="checkbox" id="opt-installed"><span>Solo juegos instalados</span></label>
+        <label class="toggle"><input type="checkbox" id="opt-favs"><span>Usar mis favoritos de Steam</span></label>
+        <label class="toggle"><input type="checkbox" id="opt-clock"><span>Tener en cuenta la hora (de madrugada, algo más ligero)</span></label>
+        <h2>Animación y sonido</h2>
+        <label class="toggle"><input type="checkbox" id="opt-anim"><span>Animaciones de mesa (repartir, barajar, fichas)</span></label>
+        <label class="toggle"><input type="checkbox" id="opt-sound"><span>Sonidos de cartas y ruleta</span></label>
+      </div>
+      <div class="panel">
+        <h2>Tu biblioteca</h2>
+        <p class="small">¿Has comprado o instalado juegos? Vuelvo a leer todas tus plataformas. Con la caché, tarda segundos.</p>
+        <div class="spin-row"><button class="btn alt" id="resync">Actualizar biblioteca</button><span class="small" id="resync-status" aria-live="polite"></span></div>
+        <h2>Etiquetas vetadas</h2>
+        <p class="small">Usa el nombre de la etiqueta de Steam, por ejemplo Turn-Based.</p>
+        <form class="rule-form" id="rule-form">
+          <input name="tag" placeholder="Etiqueta" aria-label="Etiqueta" required>
+          <select name="rule" aria-label="Tipo de regla"><option value="avoid">Menos a menudo</option><option value="never">Nunca</option></select>
+          <button class="btn">Añadir</button>
+        </form>
+        <div class="tags" id="rules"></div>
+      </div>
+      <div class="panel wide">
+        <h2>Primeros pasos</h2>
+        <p class="small">Toca tus juegos más jugados: un toque, favorito; dos, no te gustó; tres, sin opinión. Es lo que más rápido me enseña.</p>
+        <div class="onb" id="onb"></div>
+      </div>
+      <div class="panel wide">
+        <h2>¿Acierto?</h2>
+        <p class="small">PLAYMIND guarda la elección, el intento de abrir la plataforma y tu confirmación. Cuando hay horas actualizadas, también valora el cambio tras una semana.</p>
+        <div id="diag"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="dealer.js"></script>
+<script src="app.js"></script>
+<script src="roulette.js"></script>
+</body>
+</html>

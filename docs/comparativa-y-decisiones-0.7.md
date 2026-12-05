@@ -1,0 +1,27 @@
+# PLAYMIND · Comparativa y decisiones de producto
+
+5 de diciembre de 2026 · Revisión de fuentes oficiales y, para proyectos abiertos, de su documentación. Las capacidades de las alternativas se describen según sus propios materiales públicos. Su calidad al recomendar, tasas de uso y fiabilidad al arrancar juegos quedan fuera de esta comparación.
+
+## Qué existe
+
+| Producto | Recorrido que ofrece | Qué enseña a PLAYMIND |
+| --- | --- | --- |
+| **Gamoire** | Importa Steam, Epic y GOG, mantiene cola e historial, da estimaciones de tiempo para terminar y permite consultar a su asistente por ánimo, tiempo o compañía. | Es el solapamiento más directo en bibliotecas y contexto. La ficha de PLAYMIND debe explicar cómo encaja en esta sesión y permitir corregirlo junto a la recomendación. [Producto](https://gamoire.app/) · [Ayuda](https://gamoire.app/help) |
+| **What2PlayNext** | Lee biblioteca y horas de un perfil público de Steam. Combina ánimo, compañía, novedad y ganas de terminar algo. Sortea un juego entre los mejores y explica el motivo. | Una elección principal con un motivo visible acelera la decisión. En PLAYMIND el As cumple ese papel y las dos cartas restantes sirven para salir del empate. [Producto](https://what2playnext.com/) |
+| **whatnow.gg** | Agrega varias bibliotecas, consulta perfiles públicos de Steam, filtra por tiempo de juego, duración de historia, modalidad o Steam Deck y sortea entre las coincidencias. | La modalidad y la instalación deben comportarse como restricciones comprensibles. Cuando te quedas sin opciones, cambiar ese filtro debe estar a un clic. [Producto](https://whatnow.gg/) |
+| **What Should I Play?** | Aplica filtros al catálogo de Steam y ofrece ruleta, cartas, descarte deslizante y eliminatorias. Se instala como aplicación web y ofrece biblioteca de demostración. | Las cartas y la ruleta ya existen en el mercado. La ilustración y el crupier aportan identidad, mientras que los filtros, el arranque y el registro de lo ocurrido hacen útil cada visita. [Producto](https://www.whatshouldiplay.app/what-should-i-play) |
+| **Playnite** | Unifica bibliotecas de PC en un lanzador de código abierto. Admite temas, extensiones y elección aleatoria con filtros. | Es la referencia para visibilidad del estado y acción por plataforma. PLAYMIND puede centrarse en la decisión con un lanzador por juego y una explicación breve. [Producto](https://playnite.link/) · [Selector aleatorio](https://api.playnite.link/docs/manual/features/randomGamePicker.html) |
+| **Steam Play Next** | Sugiere juegos que ya tienes y a los que apenas has jugado. Valve lo incorporó a la biblioteca de Steam como resultado de un experimento de Steam Labs. | Recuperar juegos olvidados es una necesidad cubierta. Una sugerencia debe dar el paso extra y explicar por qué tiene sentido hoy. [Steam Labs](https://store.steampowered.com/labs/?l=english) |
+| **Playrivo** | Presenta una elección para jugar ahora, una alternativa que ya posees y una valoración de compra, con contexto de horas, reseñas y tiempo de historia. | Conviene indicar la procedencia de un juicio en cada ficha. Un tiempo de historia de 25 horas dice muy poco sobre lo que cabe en 30 minutos esta noche. [Producto](https://playrivo.app/) |
+| **NXTO** | Usa juegos terminados y valorados como base para un perfil de gustos y descubrimiento de títulos similares. Importa Steam y permite organizar la lista. | Las opiniones sobre un juego y las circunstancias de una sola sesión son señales distintas. La ficha personal permite corregir duración y carga sin alterar el gusto registrado. [Preguntas frecuentes](https://nxto.app/faq) |
+
+## Decisiones que entran en la 0.7.0
+
+- **Empezar desde una partida posible.** La mesa favorece juegos instalados y con una vía de arranque usable en sesiones cortas. «Jugar ya» limita la mano, Mood o la Ruleta en esa visita. El filtro persistente sigue en Ajustes.
+- **Hacer explícita la incertidumbre.** Mood respeta la modalidad confirmada, indica si quedan pocas opciones y ofrece cambiar compañía. La duración inferida se atribuye a las etiquetas. Cada persona puede introducir minutos habituales y exigencia por juego desde su carta o la Biblioteca.
+- **Dar control sobre la repetición.** Las reaperturas consultan las cuatro manos recientes y mantienen una opción adecuada si la biblioteca tiene pocas. Una mesa agotada puede recuperar lo que ya se mostró durante la sesión. Descartar conserva las cartas de la mano correcta aunque el estado haya cambiado en otra ventana.
+- **Mostrar el estado que el programa puede observar.** Las portadas locales de Steam funcionan sin red cuando existen. Distingue sugerencia, acceso desde Biblioteca, apertura del launcher y confirmación de partida. Las horas antiguas aparecen como pendientes de sincronización.
+
+## Evaluación del proyecto
+
+La pregunta más concreta que PLAYMIND puede resolver es «¿A qué puedo jugar ahora, con mi biblioteca y el rato que tengo?». Esa combinación tiene valor en un PC con juegos repartidos y poco tiempo para probar. El producto pierde fuerza al extenderse hacia gestión exhaustiva del backlog o recomendaciones de compra, categorías donde ya hay herramientas dedicadas. Si algún día se ofrece fuera de este equipo, la métrica que mostraría si la idea funciona es la proporción de aperturas que terminan en una partida útil dentro del tiempo que la persona había marcado. La confirmación incluida permite medirlo en sesiones reales si se organiza una prueba.

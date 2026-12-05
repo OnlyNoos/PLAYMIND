@@ -1,0 +1,129 @@
+{
+ "tag_rank_weights": [
+  [
+   5,
+   1.0
+  ],
+  [
+   10,
+   0.7
+  ],
+  [
+   20,
+   0.4
+  ]
+ ],
+ "max_tags": 20,
+ "confidence_tags_for_full": 4.0,
+ "attr_prior_weight": 0.5,
+ "explicit_signals": {
+  "favorite": [
+   1.0,
+   1.5
+  ],
+  "liked": [
+   0.6,
+   1.0
+  ],
+  "completed": [
+   0.5,
+   0.8
+  ],
+  "abandoned": [
+   -0.4,
+   0.6
+  ],
+  "disliked": [
+   -0.8,
+   1.0
+  ],
+  "tried_disliked": [
+   -1.0,
+   1.0
+  ],
+  "interest": [
+   0.3,
+   0.4
+  ]
+ },
+ "implicit_min_hours": 1.0,
+ "implicit_max_signal": 0.6,
+ "implicit_alpha": 0.5,
+ "implicit_href_min": 10.0,
+ "implicit_href_percentile": 0.75,
+ "social_discount": 0.5,
+ "recency_floor": 0.6,
+ "recency_days": 365.0,
+ "baseline_prior": 0.3,
+ "baseline_prior_weight": 10.0,
+ "profile_lambda": 2.0,
+ "profile_conf_lambda": 1.0,
+ "explicit_pref_levels": {
+  "love": 0.5,
+  "like": 0.25,
+  "dislike": -0.25,
+  "hate": -0.5
+ },
+ "tag_lambda": 2.0,
+ "tag_min_support": 2,
+ "weights": {
+  "A": 30,
+  "D": 20,
+  "C": 20,
+  "N": 15,
+  "V": 10,
+  "R": 5
+ },
+ "affinity_dim_share": 0.75,
+ "affinity_gain": 2.0,
+ "review_min": 20,
+ "review_center": 0.7,
+ "availability": {
+  "installed": 1.0,
+  "not_installed": 0.6,
+  "unknown": 0.5
+ },
+ "recent_days": 14,
+ "recent_generations": 5,
+ "pen_played_24h": 0.85,
+ "pen_shown_not_chosen": 0.85,
+ "pen_not_interested": 0.5,
+ "not_interested_exclude_after": 2,
+ "pen_tag_avoid": 0.5,
+ "completed_floor": 0.2,
+ "bonus_saved": 1.1,
+ "slot1_min_conf": 0.4,
+ "mmr_gamma": 0.15,
+ "max_sim_slot2": 0.75,
+ "max_sim_slot3": 0.75,
+ "discovery_min_novelty": 0.8,
+ "discovery_min_affinity": 0.45,
+ "discovery_weights": {
+  "A": 25,
+  "D": 15,
+  "N": 25,
+  "U": 20,
+  "V": 10,
+  "R": 5
+ },
+ "mood_affinity_gate_quantile": 0.5,
+ "mood_overshoot_tolerance": 0.15,
+ "mood_overshoot_strength": 0.8,
+ "label_thresholds": [
+  [
+   0.75,
+   "Muy buena coincidencia"
+  ],
+  [
+   0.6,
+   "Buena coincidencia"
+  ]
+ ],
+ "explain_min_pref": 0.15,
+ "explain_min_dev": 0.1,
+ "anchor_min_sim": 0.6,
+ "anchor_min_signal": 0.5,
+ "uncertain_conf": 0.3,
+ "continue_enabled": true,
+ "continue_min_hours_2wks": 1.0
+}
