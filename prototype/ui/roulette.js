@@ -151,7 +151,7 @@ function winnerIndex() {
 
 function renderList() {
   $("#wheel-list").replaceChildren(...WHEEL.items.map((it) => h("li", {}, it.name, " ",
-    h("button", { "aria-label": `Quitar ${it.name} de la ruleta (hoy no)`, title: "Hoy no: quitar de la ruleta",
+    h("button", { "aria-label": t("Quitar {0} de la ruleta (hoy no)", it.name), title: t("Hoy no: quitar de la ruleta"),
                   onclick: () => removeFromWheel(it) }, "×"))));
 }
 
@@ -170,7 +170,7 @@ async function loadRoulette() {
     say(d.mascot);
     if (!d.items.length) {
       $("#wheel-rot").replaceChildren();
-      $("#wheel-list").replaceChildren(h("li", {}, d.notices[0] || "No hay juegos para la ruleta."));
+      $("#wheel-list").replaceChildren(h("li", {}, d.notices[0] || t("No hay juegos para la ruleta.")));
       $("#spin").disabled = true;
       return;
     }
@@ -230,11 +230,11 @@ function spin() {
   WHEEL.windFrom = WHEEL.angle;
   WHEEL.lastSeg = null;
   $("#wheel").classList.add("spinning");
-  $("#spin").textContent = "¡Para!";
-  $("#spin-hint").textContent = "Pulsa Para (o la barra espaciadora) cuando quieras. Si no, freno yo en unos segundos.";
+  $("#spin").textContent = t("¡Para!");
+  $("#spin-hint").textContent = t("Pulsa Para (o la barra espaciadora) cuando quieras. Si no, freno yo en unos segundos.");
   thinking(true);
   lights("chase");
-  say("Girando… las casillas miden todas lo mismo, eh.");
+  say(t("Girando… las casillas miden todas lo mismo, eh."));
   const auto = reduceMotion ? 1800 + rnd() * 1200 : 4500 + rnd() * 2500;
   WHEEL.autoStop = setTimeout(brake, WIND_MS + auto);
   WHEEL.raf = requestAnimationFrame(step);
@@ -247,7 +247,7 @@ function brake() {
   WHEEL.phase = "braking";
   WHEEL.decel = 260 + rnd() * 260;                        // frenada aleatoria: el resultado no se puede «clavar»
   const btn = $("#spin");
-  btn.textContent = "Frenando…"; btn.classList.add("braking"); btn.disabled = true;
+  btn.textContent = t("Frenando…"); btn.classList.add("braking"); btn.disabled = true;
 }
 
 function confetti() {
@@ -273,8 +273,8 @@ function finish() {
   WHEEL.phase = "idle";
   $("#wheel").classList.remove("spinning");
   const btn = $("#spin");
-  btn.textContent = "Girar otra vez"; btn.classList.remove("braking"); btn.disabled = false;
-  $("#spin-hint").textContent = "Pulsa Girar y, cuando quieras, Para. La frenada es aleatoria.";
+  btn.textContent = t("Girar otra vez"); btn.classList.remove("braking"); btn.disabled = false;
+  $("#spin-hint").textContent = t("Pulsa Girar y, cuando quieras, Para. La frenada es aleatoria.");
   thinking(false);
   const i = winnerIndex();
   const win = WHEEL.items[i];
@@ -292,7 +292,7 @@ function finish() {
   const hub = $("#wheel .hub");
   if (hub && hub.animate) hub.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }],
     { duration: 420, easing: "cubic-bezier(.3,1.7,.5,1)" });
-  say(`¡${win.name}! La ruleta ha hablado.`);
+  say(t("¡{0}! La ruleta ha hablado.", win.name));
   const card = h("div", { class: "result" },
     art(win),
     h("div", {},
@@ -302,9 +302,9 @@ function finish() {
         (win.platforms || []).map((p) => h("span", { class: "badge plat" }, p))),
       h("ul", { class: "reasons" }, win.reasons.slice(0, 2).map((x) => h("li", {}, x)))),
     h("div", { class: "actions" },
-      h("button", { class: "btn small", disabled: win.launch_available === false, onclick: () => play(win, "roulette") }, win.launch_label || "Jugar"),
-      h("button", { class: "linkbtn", onclick: spin }, "Girar otra vez"),
-      h("button", { class: "linkbtn", onclick: () => removeFromWheel(win, true) }, "Hoy no, quítalo y gira")),
+      h("button", { class: "btn small", disabled: win.launch_available === false, onclick: () => play(win, "roulette") }, win.launch_label || t("Jugar")),
+      h("button", { class: "linkbtn", onclick: spin }, t("Girar otra vez")),
+      h("button", { class: "linkbtn", onclick: () => removeFromWheel(win, true) }, t("Hoy no, quítalo y gira"))),
   );
   $("#wheel-result").replaceChildren(card);
   if (card.animate) card.animate([{ transform: "translateY(18px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }],
@@ -335,7 +335,7 @@ $("#w-installed").addEventListener("change", (e) => {
 });
 function paintSound() {
   const b = $("#wheel-sound");
-  b.textContent = FX.sound ? "Sonido: sí" : "Sonido: no";
+  b.textContent = FX.sound ? t("Sonido: sí") : t("Sonido: no");
   b.setAttribute("aria-pressed", String(FX.sound));
 }
 $("#wheel-sound").addEventListener("click", () => {

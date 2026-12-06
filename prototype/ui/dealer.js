@@ -179,7 +179,7 @@ const DEALER = (() => {
       { transform: `rotate(${tilt}deg) translateY(0) scale(1)`, boxShadow: "6px 7px 0 #160838" },
     ], { duration: 1500, easing: "ease-out" });
     const chip = document.createElement("span");
-    chip.className = "poker-chip"; chip.setAttribute("aria-hidden", "true"); chip.textContent = "¡A jugar!";
+    chip.className = "poker-chip"; chip.setAttribute("aria-hidden", "true"); chip.textContent = t("¡A jugar!");
     card.append(chip);
     setTimeout(() => SFX.chip(), 330);
     chip.animate([

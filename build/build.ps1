@@ -33,7 +33,7 @@ robocopy "$root\spike" "$stage\spike" /E /XD out tests __pycache__ /XF probe*.py
 if ($LASTEXITCODE -ge 8) { throw "No se ha podido preparar spike" }
 
 Write-Host "3/4 PyInstaller"
-$exclude = "ui","service","engine","library_io","sync","synthetic","cli","spike","launchers","steam_local","steam_store" |
+$exclude = "ui","service","engine","library_io","i18n","sync","synthetic","cli","spike","launchers","steam_local","steam_store" |
   ForEach-Object { "--exclude-module"; $_ }
 & $python @pythonArgs -m PyInstaller --noconfirm --clean --windowed --name PLAYMIND `
   --icon "$build\playmind-cartas.ico" --version-file "$build\version.txt" `
@@ -56,4 +56,4 @@ $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "C:\Program Files 
 if (-not $iscc) { Write-Warning "No encuentro Inno Setup 6: instálalo con  winget install JRSoftware.InnoSetup"; exit 1 }
 & $iscc "$build\playmind.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup ha fallado" }
-Write-Host "`nListo:`n  $build\dist\PLAYMIND\PLAYMIND.exe`n  $build\installer\PLAYMIND-Setup-0.8.0.exe"
+Write-Host "`nDone:`n  $build\dist\PLAYMIND\PLAYMIND.exe`n  $build\installer\PLAYMIND-Setup-0.9.0.exe"

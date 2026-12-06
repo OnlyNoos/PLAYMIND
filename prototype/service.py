@@ -13,6 +13,7 @@ import subprocess
 import random
 import time
 from pathlib import Path
+from i18n import short_date, tr
 from typing import Optional
 
 from engine import (DEFAULTS, DIM_LABEL, DIMS, FAV_OPS, Context, choice_outcome, load_tag_map, prepare, recommend,
@@ -44,7 +45,7 @@ MASCOT = {
     "like": ["¡Eso me sirve mucho!"],
     "empty": ["No me quedan cartas que repartir. Mira por qué abajo."],
     "mood": ["Dime cómo estás y te busco algo a tu medida."],
-    "roulette": ["Ocho casillas, todas del mismo tamaño. Aquí manda la suerte, no yo.",
+    "roulette": ["Todas las casillas son del mismo tamaño. Aquí manda la suerte, no yo.",
                  "Solo he puesto juegos que te pueden gustar. El resto es cosa del azar.",
                  "Gira, y lo que salga se juega. Son las reglas."],
 }
@@ -66,7 +67,7 @@ GOG_ART = {
 
 def _pick(key: str) -> str:
     lines = MASCOT[key]
-    return lines[int(time.time() // 7) % len(lines)]
+    return tr(lines[int(time.time() // 7) % len(lines)])
 
 
 def steam_url(appid: int, installed: Optional[bool]) -> str:
@@ -107,18 +108,18 @@ def mood_context(data: dict) -> Context:
         try:
             number = float(value)
         except (ValueError, TypeError) as error:
-            raise ValueError(f"Valor inválido: {name}") from error
+            raise ValueError(tr('Valor inválido: {0}', tr(name))) from error
         if not math.isfinite(number) or not 0 <= number <= high:
-            raise ValueError(f"Valor fuera de rango: {name}")
+            raise ValueError(tr('Valor fuera de rango: {0}', tr(name)))
         return number
 
     energy, focus, minutes = bounded("energia", 10), bounded("concentracion", 10), bounded("minutos", 720)
     social = data.get("social") or None
     if social not in (None, "solo", "coop", "pvp"):
-        raise ValueError("Modalidad desconocida")
+        raise ValueError(tr('Modalidad desconocida'))
     familiarity = data.get("familiaridad") or ""
     if familiarity not in ("", "conocido", "nuevo", "sorpresa"):
-        raise ValueError("Preferencia de familiaridad desconocida")
+        raise ValueError(tr('Preferencia de familiaridad desconocida'))
     return Context(energy=None if energy is None else energy / 10,
                    concentration=None if focus is None else focus / 10, minutes=int(minutes) if minutes else None,
                    social=social, familiarity={"conocido": "known", "nuevo": "new", "sorpresa": "surprise"}.get(familiarity),
@@ -136,15 +137,15 @@ def best_source(appid: int, raw: Optional[dict], installed: Optional[bool]) -> d
     launch = pick.get("launch")
     via_galaxy = launch and launch.get("type") == "uri" and str(launch.get("value", "")).startswith("goggalaxy://")
     if pick.get("installed"):
-        label = f"Jugar en {name}"
+        label = tr('Jugar en {0}', name)
     elif pick["platform"] == "steam":
-        label = "Instalar en Steam"
+        label = tr('Instalar en Steam')
     elif pick["platform"] == "riot":
-        label = "Instalar con Riot Client"
+        label = tr('Instalar con Riot Client')
     elif via_galaxy:
-        label = "Abrir con GOG Galaxy"
+        label = tr('Abrir con GOG Galaxy')
     else:
-        label = f"Abrir en {name}"
+        label = tr('Abrir en {0}', name)
     return {"platform": pick["platform"], "launch": launch, "installed": pick.get("installed"), "label": label}
 
 
@@ -154,14 +155,14 @@ def clock_context(now: Optional[float] = None) -> Optional[Context]:
     h, weekend = lt.tm_hour, lt.tm_wday >= 5
     if h < 6:
         return Context(energy=0.35, concentration=0.4, minutes=45, implicit=True,
-                       reason="Son altas horas: algo que no te pida demasiado.")
+                       reason=tr('Son altas horas: algo que no te pida demasiado.'))
     if h >= 23:
         return Context(energy=0.45, concentration=0.5, minutes=60, implicit=True,
-                       reason="Ya es de noche: algo que no se coma la madrugada.")
+                       reason=tr('Ya es de noche: algo que no se coma la madrugada.'))
     if weekend and 10 <= h < 21:
-        return Context(minutes=180, implicit=True, reason="Es fin de semana: hay tiempo para algo largo.")
+        return Context(minutes=180, implicit=True, reason=tr('Es fin de semana: hay tiempo para algo largo.'))
     if not weekend and 7 <= h < 16:
-        return Context(minutes=45, implicit=True, reason="Entre semana a esta hora: algo que se pueda dejar a medias.")
+        return Context(minutes=45, implicit=True, reason=tr('Entre semana a esta hora: algo que se pueda dejar a medias.'))
     return None
 
 
@@ -206,7 +207,7 @@ class Playmind:
         raw = self._raw.get(g.id, {})
         src = best_source(g.id, raw, g.installed)
         if g.service_unavailable:
-            src = {"launch": None, "installed": False, "label": "Servicio oficial cerrado"}
+            src = {"launch": None, "installed": False, "label": tr('Servicio oficial cerrado')}
         plats = raw.get("platforms") or ["steam"]
         covers = images(g.id, raw)
         if 0 < g.id < SYNTH_BASE and self._cover_root:
@@ -271,7 +272,7 @@ class Playmind:
         for g in games:
             if g.id == int(appid):
                 return g
-        raise KeyError(f"No existe el juego {appid}")
+        raise KeyError(tr('No existe el juego {0}', appid))
 
     # -------------------------------------------------------- recomendación
     def recommend(self, mode: str = "new", ctx: Optional[dict] = None, drop: Optional[int] = None,
@@ -279,12 +280,12 @@ class Playmind:
         """replace conserva las otras cartas. reset vuelve a admitir las cartas excluidas por reroll.
         ctx: dict de Mood (energia/concentracion 0-10, minutos, social, familiaridad)."""
         if mode not in ("open", "new", "reroll", "replace", "reset"):
-            raise ValueError("Modo de reparto desconocido")
+            raise ValueError(tr('Modo de reparto desconocido'))
         games, data = self._load()
         now = self.clock()
         lg = data["last_generation"]
         if mode == "replace" and revision is not None and (revision != data["deal_revision"] or drop not in lg["ids"]):
-            raise StaleHand("La mano cambió mientras elegías. He guardado tu opinión sobre la carta.")
+            raise StaleHand(tr('La mano cambió mientras elegías. He guardado tu opinión sobre la carta.'))
         if mode == "reroll":
             if now - data["session"]["t"] > SESSION_S:
                 data["session"] = {"t": now, "excluded": []}
@@ -374,7 +375,7 @@ class Playmind:
 
     def act(self, appid: int, action: str, origin: str = "legacy") -> dict:
         if action not in self.ACTIONS:
-            raise ValueError(f"Acción desconocida: {action}")
+            raise ValueError(tr('Acción desconocida: {0}', action))
         games, data = self._load()
         g = self._game(games, appid)
         now, k = self.clock(), str(g.id)
@@ -387,7 +388,7 @@ class Playmind:
 
         if action in ("chosen", "play"):
             if origin not in ("hand", "roulette", "continue", "library", "legacy"):
-                raise ValueError("Origen de la elección desconocido")
+                raise ValueError(tr('Origen de la elección desconocido'))
             choice = {"appid": g.id, "t": now, "hours_at_choice": g.hours, "origin": origin}
             data["choices"].append(choice)
             if origin in ("hand", "legacy") and g.id in data["last_generation"]["ids"]:
@@ -398,9 +399,9 @@ class Playmind:
             data["skip_today"][k] = now; msg = _pick("skip_today")
         elif action == "not_interested":
             data["not_interested"][k] = data["not_interested"].get(k, 0) + 1
-            msg = _pick("not_interested") + (" No volverá." if data["not_interested"][k] >= 2 else "")
+            msg = _pick("not_interested") + (tr(' No volverá.') if data["not_interested"][k] >= 2 else "")
         elif action == "already_played":
-            add("declared_played"); msg = "Anotado. ¿Te gustó? Puedes decírmelo en la Biblioteca."
+            add("declared_played"); msg = tr('Anotado. ¿Te gustó? Puedes decírmelo en la Biblioteca.')
         elif action == "tried_disliked":
             data["opinions"][k] = "tried_disliked"; msg = _pick("tried_disliked")
         elif action == "like":
@@ -408,27 +409,27 @@ class Playmind:
             data["opinions"][k] = "liked" if played else "interest"
             if not played:
                 add("saved")
-            msg = _pick("like") + ("" if played else " Lo guardo para después.")
+            msg = _pick("like") + ("" if played else tr(' Lo guardo para después.'))
         elif action == "clear_opinion":
-            data["opinions"].pop(k, None); msg = "Opinión borrada."
+            data["opinions"].pop(k, None); msg = tr('Opinión borrada.')
         elif action == "favorite":
             played = (g.hours or 0) >= 2 or g.id in data["declared_played"]
             data["opinions"][k] = "favorite" if played else "favorite_wish"
             if not played:
                 add("saved")
-            msg = f"{g.name} entra en tu alta baraja: pesará mucho en lo que te recomiende."
+            msg = tr('{0} entra en tu alta baraja: pesará mucho en lo que te recomiende.', g.name)
         elif action == "completed":
-            add("completed"); msg = "¡Completado! Solo volverá si es rejugable."
+            add("completed"); msg = tr('¡Completado! Solo volverá si es rejugable.')
         elif action == "save":
-            add("saved"); msg = "Guardado para después."
+            add("saved"); msg = tr('Guardado para después.')
         elif action == "block":
-            add("blocked"); msg = "Bloqueado. No lo volverás a ver."
+            add("blocked"); msg = tr('Bloqueado. No lo volverás a ver.')
         elif action == "unblock":
-            data["blocked"] = [x for x in data["blocked"] if x != g.id]; msg = "Desbloqueado."
+            data["blocked"] = [x for x in data["blocked"] if x != g.id]; msg = tr("Desbloqueado.")
         elif action == "never_again":
-            add("never_again"); msg = "Entendido, no lo recomendaré más."
+            add("never_again"); msg = tr('Entendido, no lo recomendaré más.')
         elif action == "replay":
-            add("replay_wanted"); msg = "¡Rejugarlo! Vuelve a la baraja."
+            add("replay_wanted"); msg = tr('¡Rejugarlo! Vuelve a la baraja.')
         out = {"ok": True, "message": msg, "game": g.name}
         if action == "play":
             src = best_source(g.id, self._raw.get(g.id), g.installed)
@@ -436,7 +437,7 @@ class Playmind:
             out["url"] = launch.get("value", "") if launch.get("type") == "uri" else ""
             out["opened"] = launch_game(launch)
             choice["launcher_requested"] = out["opened"]
-            out["message"] = msg if out["opened"] else msg + " No he podido abrir el launcher: ábrelo tú y búscalo allí."
+            out["message"] = msg if out["opened"] else msg + tr(' No he podido abrir el launcher: ábrelo tú y búscalo allí.')
         self._save(data)
         return out
 
@@ -446,9 +447,9 @@ class Playmind:
         minutes = patch.get("minutes")
         effort = patch.get("effort") or None
         if minutes is not None and (type(minutes) is not int or not 5 <= minutes <= 360):
-            raise ValueError("La sesión debe durar entre 5 y 360 minutos")
+            raise ValueError(tr('La sesión debe durar entre 5 y 360 minutos'))
         if effort not in (None, "light", "medium", "heavy"):
-            raise ValueError("Nivel de exigencia desconocido")
+            raise ValueError(tr('Nivel de exigencia desconocido'))
         key = str(g.id)
         if minutes is None and effort is None:
             data["session_profiles"].pop(key, None)
@@ -470,7 +471,7 @@ class Playmind:
 
     def session_feedback(self, appid: int, chosen_at: float, answer: str):
         if answer not in ("played", "did_not_play", "dismissed"):
-            raise ValueError("Respuesta de partida desconocida")
+            raise ValueError(tr('Respuesta de partida desconocida'))
         _, data = self._load()
         for choice in reversed(data["choices"]):
             if choice["appid"] == appid and choice["t"] == chosen_at:
@@ -478,7 +479,7 @@ class Playmind:
                     choice["feedback"] = answer
                     self._save(data)
                 return {"ok": True}
-        raise KeyError("No encontré esa elección")
+        raise KeyError(tr('No encontré esa elección'))
 
     # --------------------------------------------------------------- perfil
     def profile(self) -> dict:
@@ -492,7 +493,7 @@ class Playmind:
                         key=lambda g: (-g.hours, g.id))
         trusted_collections = sorted({match.collection for match in sig.matches.values() if match.collection})
         return {
-            "dims": [{"key": d, "label": DIM_LABEL[d], "value": round(prof.P[i], 3), "conf": round(prof.conf[i], 3),
+            "dims": [{"key": d, "label": tr(DIM_LABEL[d]), "value": round(prof.P[i], 3), "conf": round(prof.conf[i], 3),
                       "pref": data["explicit_prefs"].get(d)} for i, d in enumerate(DIMS)],
             "likes": [t for t, q in top[:10] if q > 0.05],
             "dislikes": [t for t, q in top[::-1][:8] if q < -0.05],
@@ -569,7 +570,7 @@ class Playmind:
         return {"only_installed": data["only_installed"], "explicit_prefs": data["explicit_prefs"],
                 "tag_rules": data["tag_rules"], "use_steam_favorites": data.get("use_steam_favorites", True),
                 "use_clock": data.get("use_clock", True),
-                "dims": [{"key": d, "label": DIM_LABEL[d]} for d in DIMS]}
+                "dims": [{"key": d, "label": tr(DIM_LABEL[d])} for d in DIMS]}
 
     def update_settings(self, patch: dict) -> dict:
         _, data = self._load()
@@ -612,7 +613,7 @@ class Playmind:
                 outcome = choice_outcome(c["hours_at_choice"], g.hours if g else None)
             outcome = {"played": "confirmado", "did_not_play": "no_confirmado"}.get(c.get("feedback"), outcome)
             summary[outcome] = summary.get(outcome, 0) + 1
-            rows.append({"date": time.strftime("%d/%m", time.localtime(c["t"])),
+            rows.append({"date": short_date(c["t"]),
                          "name": g.name if g else str(c["appid"]), "outcome": outcome, "origin": c.get("origin", "legacy")})
         gens = max(data.get("generations", 0), len(data["choices"]))
         return {"choices": rows[::-1], "summary": summary, "acceptance": [len(data["choices"]), gens],

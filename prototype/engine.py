@@ -18,6 +18,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
+from i18n import number, tr
 
 DIMS = ["exploracion", "combate", "construccion", "gestion", "narrativa", "supervivencia",
         "puzle", "competitividad", "cooperacion", "creatividad", "progresion", "relajacion"]
@@ -73,22 +74,26 @@ DIM_REASON = {d: v[0] for d, v in DIM_REASONS.items()}     # compatibilidad: la 
 
 def dim_reason(dim: str, gid: int) -> str:
     v = DIM_REASONS[dim]
-    return v[(gid * 31 + DIMS.index(dim)) % len(v)]
+    return tr(v[(gid * 31 + DIMS.index(dim)) % len(v)])
 
 
 def _ago(days: Optional[float]) -> str:
     if days is None:
-        return "hace tiempo"
+        return tr('hace tiempo')
     if days < 60:
-        return f"hace {int(days)} días"
+        if int(days) == 1:
+            return tr("hace un día")
+        return tr('hace {0} días', int(days))
     if days < 365:
-        return f"hace {int(days // 30)} meses"
+        if int(days // 30) == 1:
+            return tr("hace un mes")
+        return tr('hace {0} meses', int(days // 30))
     y = days / 365
-    return "hace más de un año" if y < 2 else f"hace {int(y)} años"
+    return tr('hace más de un año') if y < 2 else tr('hace {0} años', int(y))
 
 
 def _num(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+    return number(n)
 
 # ---------------------------------------------------------------------------
 # §13 Parámetros por defecto (en el producto: archivo engine.toml)
@@ -912,7 +917,7 @@ def recommend(games: list[Game], st: UserState, tag_map: dict, ctx: Optional[Con
             cands = [g for g in cands if g.id != cont.id]
     notices = []
     if partial_catalog:
-        notices.append("Seguimos analizando tu biblioteca: estas recomendaciones usan solo una parte.")
+        notices.append(tr('Seguimos analizando tu biblioteca: estas recomendaciones usan solo una parte.'))
     if not cands:
         return Result([], excluded, notices + ([] if cont else [explain_empty(excluded)]), cont)
     scored = [score_game(g, feats[g.id], prof, st, feats, recent_ids, ctx, cfg, sig=sig) for g in cands]
@@ -921,13 +926,13 @@ def recommend(games: list[Game], st: UserState, tag_map: dict, ctx: Optional[Con
         if matching:
             scored = matching
             if len(matching) < 3:
-                notices.append("Hay pocas opciones con el modo de juego que elegiste.")
+                notices.append(tr('Hay pocas opciones con el modo de juego que elegiste.'))
         else:
-            notices.append("No hay más coincidencias con la modalidad elegida. Puedes cambiar la compañía si te apetece.")
+            notices.append(tr('No hay más coincidencias con la modalidad elegida. Puedes cambiar la compañía si te apetece.'))
             return Result([], excluded, notices, cont, requested_mode_unavailable=True)
     scored = keep_personal_matches(scored, sig, excluded, keep or ())
     if not scored:
-        notices.append("He agotado las coincidencias que puedo justificar con tus gustos y los filtros de hoy.")
+        notices.append(tr('He agotado las coincidencias que puedo justificar con tus gustos y los filtros de hoy.'))
         return Result([], excluded, notices, cont)
     comfortable = set()
     if explicit and (ctx.energy is not None or ctx.concentration is not None):
@@ -937,13 +942,13 @@ def recommend(games: list[Game], st: UserState, tag_map: dict, ctx: Optional[Con
         if comfortable:
             scored = [s for s in scored if s.game.id in comfortable or s.game.id in already_kept]
         if len(comfortable) < 3:
-            notices.append("Hay pocas fichas con la exigencia que has marcado. La mano puede tener menos cartas o incluir avisos.")
+            notices.append(tr('Hay pocas fichas con la exigencia que has marcado. La mano puede tener menos cartas o incluir avisos.'))
     if explicit and ctx.familiarity in ("known", "new"):
         familiar = [s for s in scored if matches_familiarity(s, st, ctx)]
         if len(familiar) >= 3:
             scored = familiar
         elif len(scored) >= 3:
-            notices.append("Hay pocas opciones del tipo que elegiste. Completo la mano con otras alternativas.")
+            notices.append(tr('Hay pocas opciones del tipo que elegiste. Completo la mano con otras alternativas.'))
     ready_floor = 0.28
     if explicit and ctx.familiarity != "surprise" and len(scored) > 3:
         # §7.3 El estado de ánimo no sustituye al perfil: solo compiten los juegos con afinidad
@@ -993,7 +998,7 @@ def recommend(games: list[Game], st: UserState, tag_map: dict, ctx: Optional[Con
             pool1 = [s for s in pool1 if s.game.id in comfortable] or pool1
             installed_fit = [s for s in available if ready(s)]
             if not installed_fit and short:
-                notices.append("No encontré un juego instalado que encaje bien en este rato.")
+                notices.append(tr('No encontré un juego instalado que encaje bien en este rato.'))
             picks.insert(0, ("afinidad", (installed_fit or pool1)[0]))
     # Tus favoritos ya los conoces: como mucho uno por mano, para que la mano no sea un espejo de tu colección
     def known(s: Scored) -> bool:
@@ -1038,11 +1043,11 @@ def recommend(games: list[Game], st: UserState, tag_map: dict, ctx: Optional[Con
     order = {"afinidad": 0, "alternativa": 1, "descubrimiento": 2}
     picks.sort(key=lambda t: order.get(t[0], 1))               # cada carta en su sitio de la mesa
     if len(picks) < 3 and excluded.get("sin_afinidad"):
-        notices.append("Quedan pocas coincidencias justificadas con tus gustos.")
+        notices.append(tr('Quedan pocas coincidencias justificadas con tus gustos.'))
     recs = dedupe_hand([explain(slot, s, feats, prof, st, games, cfg, sig, ctx) for slot, s in picks])
-    weak = [r for r in recs if r.slot != "descubrimiento" and "poca información" in " ".join(r.warnings)]
+    weak = [r for r in recs if r.slot != "descubrimiento" and tr('poca información') in " ".join(r.warnings)]
     if weak:
-        notices.append("Todavía tenemos poca información sobre tus gustos en algunos tipos de juego.")
+        notices.append(tr('Todavía tenemos poca información sobre tus gustos en algunos tipos de juego.'))
     return Result(recs, excluded, notices, cont)
 
 
@@ -1068,10 +1073,10 @@ REASON_TEXT = {
 
 def explain_empty(excluded: dict) -> str:
     if not excluded:
-        return "Tu biblioteca está vacía o aún no la hemos podido leer."
+        return tr('Tu biblioteca está vacía o aún no la hemos podido leer.')
     top = sorted(excluded.items(), key=lambda kv: -kv[1])[:3]
-    return "No encontramos ningún juego que recomendar: " + "; ".join(
-        f"{n} {REASON_TEXT.get(k, k)}" for k, n in top) + "."
+    return tr('No encontramos ningún juego que recomendar: ') + "; ".join(
+        f"{n} {tr(REASON_TEXT.get(k, k))}" for k, n in top) + "."
 
 
 FAV_OPS = ("favorite", "favorite_wish")
@@ -1085,47 +1090,47 @@ def explain(slot: str, s: Scored, feats: dict, prof: Profile, st: UserState, gam
         favored = st.opinions.get(other.id) == "favorite"
         detail = f"{int(other.hours)} h" if (other.hours or 0) >= 1 else ""
         if favored:
-            detail = f"uno de tus favoritos, {detail}" if detail else "uno de tus favoritos"
+            detail = tr('uno de tus favoritos, {0}', detail) if detail else tr('uno de tus favoritos')
         elif st.opinions.get(other.id) == "liked":
-            detail = f"te gustó, {detail}" if detail else "te gustó"
+            detail = tr('te gustó, {0}', detail) if detail else tr('te gustó')
         return f"{other.name} ({detail})" if detail else other.name
 
     match = sig.matches.get(g.id) if sig else None
     if match and match.seed and match.strength >= 0.37:
-        styles = " y ".join(f"«{tag}»" for tag in match.tags)
-        reasons.append(f"Comparte {styles} con {reference(match.seed)}.")
+        styles = tr(' y ').join(f"«{tag}»" for tag in match.tags)
+        reasons.append(tr('Comparte {0} con {1}.', styles, reference(match.seed)))
         keys.append(f"style:{match.seed.id}:{match.tags[0]}")
     raw, related_by_steam = sig.collab.get(g.id, (0.0, None)) if sig else (0.0, None)
     if raw >= 0.18 and related_by_steam and (not match or related_by_steam[0] != match.seed or match.strength < 0.37):
         seed = related_by_steam[0]
-        reasons.append(f"Steam lo relaciona con {reference(seed)}.")
+        reasons.append(tr('Steam lo relaciona con {0}.', reference(seed)))
         keys.append(f"seed:{seed.id}")
     if match and match.collection:
-        reasons.append(f"Lo agrupaste en «{match.collection}» con {match.members[0].name} y {match.members[1].name}, que ya has jugado.")
+        reasons.append(tr('Lo agrupaste en «{0}» con {1} y {2}, que ya has jugado.', match.collection, match.members[0].name, match.members[1].name))
         keys.append(f"collection:{match.collection}")
     # Su propia evidencia: si ya sabes que te gusta, decirlo es la mejor razón
     ev = prof.evidence.get(g.id)
     if ev is not None and ev[0] > 0:
         op = st.opinions.get(g.id)
         if op == "favorite":
-            reasons.insert(0, "Es uno de tus favoritos."); keys.insert(0, "own")
+            reasons.insert(0, tr('Es uno de tus favoritos.')); keys.insert(0, "own")
         elif op == "favorite_wish":
-            reasons.insert(0, "Lo marcaste como favorito y apenas lo has empezado."); keys.insert(0, "own")
+            reasons.insert(0, tr('Lo marcaste como favorito y apenas lo has empezado.')); keys.insert(0, "own")
         elif op == "liked":
-            reasons.insert(0, "Te gustó cuando lo jugaste."); keys.insert(0, "own")
+            reasons.insert(0, tr('Te gustó cuando lo jugaste.')); keys.insert(0, "own")
         elif op == "completed" or g.completed:
-            reasons.append("Lo tienes marcado como terminado."); keys.append("own")
+            reasons.append(tr('Lo tienes marcado como terminado.')); keys.append("own")
         elif ev[2] != "explicit" and (g.hours or 0) >= 5:
-            reasons.append(f"Ya le has dedicado {int(g.hours)} h."); keys.append("own")
+            reasons.append(tr('Ya le has dedicado {0} h.', int(g.hours))); keys.append("own")
     if g.id in st.saved:
-        reasons.append("Lo guardaste para jugar más adelante."); keys.append("saved")
+        reasons.append(tr('Lo guardaste para jugar más adelante.')); keys.append("saved")
     # Etiquetas concretas que te tiran (lo más específico: «Roguelite», «Turn-Based Tactics»…)
     qs = sorted(((prof.Q[t], t) for t in g.tags[:10] if prof.Q.get(t, 0) >= cfg["explain_min_tag_q"]), reverse=True)
     if qs and s.parts["A"] > 0.5:
         if len(qs) >= 2:
-            reasons.append(f"Tiene «{qs[0][1]}» y «{qs[1][1]}», dos cosas que te tiran.")
+            reasons.append(tr('Tiene «{0}» y «{1}», dos cosas que te tiran.', qs[0][1], qs[1][1]))
         else:
-            reasons.append(f"Tiene «{qs[0][1]}», algo que te tira mucho.")
+            reasons.append(tr('Tiene «{0}», algo que te tira mucho.', qs[0][1]))
         keys.append(f"tag:{qs[0][1]}")
     # Dimensiones que realmente suben la afinidad (máximo dos: lo demás ya lo dicen las razones concretas)
     order = sorted(range(len(DIMS)), key=lambda i: -s.contrib[i])
@@ -1137,68 +1142,68 @@ def explain(slot: str, s: Scored, feats: dict, prof: Profile, st: UserState, gam
     if s.parts["D"] >= 0.6 and g.id not in prof.evidence:
         if g.reviews_total and g.reviews_total >= 50 and g.reviews_pos is not None:
             pct = round(100 * g.reviews_pos / g.reviews_total)
-            reasons.append(f"Un {pct} % de sus {_num(g.reviews_total)} reseñas en Steam son positivas.")
+            reasons.append(tr('Un {0} % de sus {1} reseñas en Steam son positivas.', pct, _num(g.reviews_total)))
         else:
-            reasons.append("Está muy bien valorado por quienes lo han jugado.")
+            reasons.append(tr('Está muy bien valorado por quienes lo han jugado.'))
         keys.append("reviews")
     if not reasons:
-        reasons.append("Aún tengo pocos indicios sobre cómo encaja en tus gustos."); keys.append("bet")
+        reasons.append(tr('Aún tengo pocos indicios sobre cómo encaja en tus gustos.')); keys.append("bet")
     keys = [k if k != "own" else f"own:{g.id}" for k in keys]
     # Qué tiene de interesante ahora
     if s.novelty == 1.0:
-        now.append(("No lo has empezado todavía.", "Sigue sin estrenar: está esperándote.",
-                    "Lo tienes y aún no lo has abierto.")[g.id % 3])
+        now.append((tr('No lo has empezado todavía.'), tr('Sigue sin estrenar: está esperándote.'),
+                    tr('Lo tienes y aún no lo has abierto.'))[g.id % 3])
     elif s.novelty == 0.8:
         h = g.hours or 0
-        now.append(f"Solo le echaste {int(round(h * 60))} minutos: merece una oportunidad de verdad." if h < 1 else
-                   f"Solo le echaste {str(round(h, 1)).replace('.', ',')} h: merece una oportunidad de verdad.")
+        now.append(tr('Solo le echaste {0} minutos: merece una oportunidad de verdad.', int(round(h * 60))) if h < 1 else
+                   tr('Solo le echaste {0} h: merece una oportunidad de verdad.', number(h, 1)))
     elif s.novelty == 0.6:
         h = g.hours or 0
-        now.append(f"Le echaste {int(h)} h y no lo tocas desde {_ago(g.last_played_days)}." if h >= 1
-                   else f"No lo juegas desde {_ago(g.last_played_days)} y te gustó.")
+        now.append(tr('Le echaste {0} h y no lo tocas desde {1}.', int(h), _ago(g.last_played_days)) if h >= 1
+                   else tr('No lo juegas desde {0} y te gustó.', _ago(g.last_played_days)))
     if g.installed and g.installed_launchable is not False:
-        now.append("Ya está instalado: puedes empezar ahora.")
+        now.append(tr('Ya está instalado: puedes empezar ahora.'))
     if ctx and not ctx.implicit:
         if ctx.minutes and g.session_minutes and fits_length(f, ctx, g):
-            now.insert(0, f"Según tu ficha, una sesión te lleva {g.session_minutes} min.")
+            now.insert(0, tr('Según tu ficha, una sesión te lleva {0} min.', g.session_minutes))
         elif short_session(ctx, cfg) and fits_length(f, ctx, g) and f.conf >= cfg["uncertain_conf"]:
-            now.insert(0, f"Por sus etiquetas, podría encajar en {ctx.minutes} min.")
+            now.insert(0, tr('Por sus etiquetas, podría encajar en {0} min.', number(ctx.minutes)))
         elif ctx.social and ctx.social in f.verified_modes:
-            mode = {"coop": "La ficha indica modo cooperativo.", "pvp": "La ficha indica competición PvP.",
-                    "solo": "La ficha indica juego en solitario."}[ctx.social]
+            mode = {"coop": tr('La ficha indica modo cooperativo.'), "pvp": tr('La ficha indica competición PvP.'),
+                    "solo": tr('La ficha indica juego en solitario.')}[ctx.social]
             now.insert(0, mode)
         elif s.parts.get("C") is not None and s.parts["C"] >= 0.7 and f.conf >= cfg["uncertain_conf"]:
-            now.insert(0, "Su exigencia encaja con la sesión que has marcado.")
+            now.insert(0, tr('Su exigencia encaja con la sesión que has marcado.'))
     elif ctx and ctx.reason and s.parts.get("C") is not None and s.parts["C"] >= 0.7:
         now.append(ctx.reason)
     M = s.parts.get("M")
     if M is not None and M >= 0.75 and sig is not None and sig.momentum and sig.momentum[1].id != g.id:
-        now.append(f"Va en la línea de lo que estás jugando estas semanas ({sig.momentum[1].name}).")
+        now.append(tr('Va en la línea de lo que estás jugando estas semanas ({0}).', sig.momentum[1].name))
     if slot == "descubrimiento" and s.uncertainty > 0.5:
-        now.append("Explora un tipo de juego del que aún sabemos poco sobre ti.")
+        now.append(tr('Explora un tipo de juego del que aún sabemos poco sobre ti.'))
     # Qué debes saber
-    if f.attrs["dificultad"] >= 0.8:  warnings.append("Es exigente: tiene fama de difícil.")
-    if f.attrs["sesion_larga"] >= 0.75: warnings.append("Pide sesiones largas.")
+    if f.attrs["dificultad"] >= 0.8:  warnings.append(tr('Es exigente: tiene fama de difícil.'))
+    if f.attrs["sesion_larga"] >= 0.75: warnings.append(tr('Pide sesiones largas.'))
     if ctx and ctx.minutes and not fits_length(f, ctx, g):
-        warnings.append(f"Tu ficha indica {g.session_minutes} min por sesión." if g.session_minutes else "Puede pedir más tiempo del que tienes hoy.")
+        warnings.append(tr('Tu ficha indica {0} min por sesión.', g.session_minutes) if g.session_minutes else tr('Puede pedir más tiempo del que tienes hoy.'))
     if ctx and not ctx.implicit and ctx.social and ctx.social not in f.verified_modes:
-        warnings.append("La ficha no confirma el modo de juego que elegiste.")
+        warnings.append(tr('La ficha no confirma el modo de juego que elegiste.'))
     if ctx and not ctx.implicit and mood_load_excess(f, ctx, g) > 0.20:
-        warnings.append("Puede exigir más energía o atención de la que has marcado.")
-    if f.attrs["complejidad"] >= 0.8: warnings.append("Tiene una curva de aprendizaje considerable.")
-    if is_social_dominant(f):          warnings.append("Es principalmente multijugador online.")
-    if g.installed is False:           warnings.append("Tendrás que instalarlo.")
-    if f.conf < cfg["uncertain_conf"]: warnings.append("Tenemos poca información sobre este juego.")
+        warnings.append(tr('Puede exigir más energía o atención de la que has marcado.'))
+    if f.attrs["complejidad"] >= 0.8: warnings.append(tr('Tiene una curva de aprendizaje considerable.'))
+    if is_social_dominant(f):          warnings.append(tr('Es principalmente multijugador online.'))
+    if g.installed is False:           warnings.append(tr('Tendrás que instalarlo.'))
+    if f.conf < cfg["uncertain_conf"]: warnings.append(tr('Tenemos poca información sobre este juego.'))
     if not s.grounded:
-        label = "Exploratoria"
+        label = tr('Exploratoria')
     elif slot == "descubrimiento" and s.novelty >= cfg["discovery_min_novelty"] and g.id not in st.opinions and not (ctx and ctx.familiarity == "known"):
-        label = "Descubrimiento"
+        label = tr('Descubrimiento')
     elif st.opinions.get(g.id) in FAV_OPS:
-        label = "De tus favoritos"
+        label = tr('De tus favoritos')
     elif s.parts["A"] < cfg["label_thresholds"][-1][0] and (raw >= 0.18 or match and match.collection):
-        label = "Coincidencia parcial"
+        label = tr('Coincidencia parcial')
     else:
-        label = next((lab for th, lab in cfg["label_thresholds"] if s.parts["A"] >= th), "Exploratoria")
+        label = next((tr(lab) for th, lab in cfg["label_thresholds"] if s.parts["A"] >= th), tr('Exploratoria'))
     return Recommendation(slot, s, label, reasons[:4], now[:3], warnings, keys[:4])
 
 
@@ -1213,7 +1218,7 @@ def dedupe_hand(recs: list) -> list:
         if not keep:                                   # su único motivo ya salió: lo dice con otras palabras
             t, k = r.reasons[0], r.keys[0]
             if k.startswith("dim:"):
-                t = next((v for v in DIM_REASONS[k[4:]] if v not in texts), t)
+                t = next((tr(v) for v in DIM_REASONS[k[4:]] if tr(v) not in texts), t)
             keep = [(t, k)]
         r.reasons, r.keys = [t for t, _ in keep], [k for _, k in keep]
         seen.update(r.keys); texts.update(r.reasons)
@@ -1302,7 +1307,7 @@ def roulette(games: list[Game], st: UserState, tag_map: dict, n: Optional[int] =
     scored = [score_game(g, feats[g.id], prof, st, feats, recent_ids, ctx, cfg, sig=sig) for g in cands]
     scored = keep_personal_matches(scored, sig, excluded)
     if not scored:
-        return Result([], excluded, ["No quedan juegos para la ruleta con afinidad suficiente y estos filtros."])
+        return Result([], excluded, [tr('No quedan juegos para la ruleta con afinidad suficiente y estos filtros.')])
     if ctx is not None and not ctx.implicit and ctx.familiarity != "surprise" and len(scored) > n:
         a_sorted = sorted(x.parts["A"] for x in scored)
         gate = a_sorted[int(cfg["mood_affinity_gate_quantile"] * (len(a_sorted) - 1))]

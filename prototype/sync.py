@@ -14,6 +14,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from i18n import tr
 
 
 class _Tee(io.TextIOBase):
@@ -51,10 +52,17 @@ class Sync:
 
     def status(self) -> dict:
         with self._lock:
-            return dict(self._state)
+            return self._status()
+
+    def _status(self) -> dict:
+        result = dict(self._state)
+        result["message"] = tr(result["message"], *result.pop("message_args", ()))
+        return result
 
     def _set(self, **kw):
         with self._lock:
+            if "message" in kw:
+                self._state.pop("message_args", None)
             self._state.update(kw)
 
     def _on_line(self, line: str):
@@ -62,18 +70,20 @@ class Sync:
             m = rx.search(line)
             if not m:
                 continue
+            args = ()
             if pct is None:
                 a, b = int(m.group(1)), max(1, int(m.group(2)))
                 base, span = (15, 65) if "tienda" in text else (80, 18)
                 pct = base + span * a // b
-                text = text.format(a, b)
-            self._set(message=text, progress=pct)
+                args = (a, b)
+            self._set(message=text, message_args=args, progress=pct)
             return
 
     def start(self) -> dict:
         with self._lock:
             if self._state["state"] == "running":
-                return dict(self._state)
+                return self._status()
+            self._state.pop("message_args", None)
             self._state.update(state="running", message="Preparando…", progress=1, started=time.time(),
                                finished=None, error=None, preview=False)
         self._thread = threading.Thread(target=self._run, name="playmind-sync", daemon=True)

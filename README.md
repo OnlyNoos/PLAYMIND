@@ -1,40 +1,48 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/noos-readme-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/branding/noos-readme-light.png">
+  <img alt="Noos — Open to interpretation" src="docs/branding/noos-readme-dark.png" width="1280">
+</picture>
+
 # PLAYMIND
 
-¿Tienes un rato y no sabes a qué jugar? PLAYMIND te propone juegos de tu biblioteca y te cuenta por qué te pueden apetecer hoy.
+[Leer en español](README.es.md)
 
-Creado por **Noos de ElswynStudio**. Aplicación gratuita y de código abierto para Windows.
+Got some time and no idea what to play? PLAYMIND picks games from your library and explains why they might suit you today. Free and open source for Windows, created by **Noos de ElswynStudio**.
 
-## Descargar
+## Download
 
-En [GitHub Releases](https://github.com/OnlyNoos/PLAYMIND/releases/latest) están el instalador `PLAYMIND-Setup-0.8.0.exe` y la edición portátil. El instalador funciona sin permisos de administrador. Para usar la edición portátil, extrae el ZIP completo y abre `PLAYMIND.exe`.
+Get the **Windows x64 installer** or the **portable ZIP** from [GitHub Releases](https://github.com/OnlyNoos/PLAYMIND/releases/latest). The installer works without administrator privileges. For portable use, extract the entire ZIP and run `PLAYMIND.exe`.
 
-- **Decidir** propone juegos que encajan con tus horas, favoritos, estilos y colecciones. Cada carta explica el motivo.
-- **Mood** ajusta el reparto a tu tiempo, energía y compañía. **Jugar ya** prioriza lo que puedes abrir en ese momento.
-- **Biblioteca** reúne los juegos que PLAYMIND encuentra en las tiendas compatibles. La cobertura depende de qué lanzadores y datos haya disponibles en tu equipo.
-- **Ruleta** sortea entre candidatos que encajan con tu perfil y tus filtros.
+PLAYMIND supports English and Spanish. The desktop app follows the Windows display language by default. When you run the browser version, it follows your browser’s language preferences. Unsupported languages fall back to English. Choose **Settings → App language** to override the automatic choice.
 
-La biblioteca, las opiniones y la caché se guardan en `%LOCALAPPDATA%\PLAYMIND`. PLAYMIND consulta fuentes públicas para completar fichas y carátulas. Al cerrar la ventana, queda en la bandeja del sistema. Para cerrarlo del todo, haz clic derecho en el icono de cartas y elige **Salir**.
+- **Pick a game** draws three cards based on your playtime, favorites, styles, and collections. Each card explains its recommendation.
+- **Mood** adjusts the hand to your energy, available time, and who’s playing. **Play now** narrows it to games you can launch right away.
+- **Library** brings together games found in supported launchers. Coverage depends on the platforms and data available on your PC.
+- **Roulette** randomly chooses from games that match your profile and filters.
 
-## Ejecutar desde el código
+Your library, ratings, and cache are stored in `%LOCALAPPDATA%\PLAYMIND`. PLAYMIND queries public sources for game information and covers. Closing the window keeps the app in the system tray. To close it completely, right-click the card icon and select **Quit**.
 
-Con Python 3.12 para Windows, ejecuta `PLAYMIND.bat` desde la carpeta del repositorio. La interfaz abre en el navegador y empieza con una lectura provisional de la biblioteca.
+## Run from source
+
+Install Python 3.12 for Windows, then run `PLAYMIND.bat` from the repository. It opens the browser interface and starts an initial library scan.
 
 ```powershell
 py -3.12 -m unittest discover -s prototype/tests
 py -3.12 -m unittest discover -s spike/tests
 ```
 
-Para compilar la aplicación de escritorio necesitas Inno Setup 6. El script instala las dependencias de compilación y deja el ejecutable en `build\dist\PLAYMIND` y el instalador en `build\installer`.
+The desktop build also requires Inno Setup 6. The build script installs the required Python packages and writes the desktop app to `build\dist\PLAYMIND` and the installer to `build\installer`.
 
 ```powershell
 py -3.12 -m venv .venv
 powershell -ExecutionPolicy Bypass -File build\build.ps1 -PythonPath .venv\Scripts\python.exe
 ```
 
-El motor y la interfaz están en [prototype](prototype/README.md). La lectura de bibliotecas está en [spike](spike/README.md). En [docs](docs) están la [definición del producto](docs/01-product-definition.md), la [especificación del motor](docs/02-recommendation-engine.md) y el [estudio con perfiles ficticios](docs/estudio-uso-5-meses/seguimiento-0.7.md).
+See the [English developer guide](docs/DEVELOPMENT.en.md) for the architecture and translation workflow.
 
-## Contribuir
+## Contribute
 
-Puedes usar el código, adaptarlo y compartir tu propia versión respetando la [licencia MIT](LICENSE). Si abres una incidencia, indica la versión de PLAYMIND, el lanzador afectado y los pasos para reproducirla. Puedes enviar mejoras mediante un pull request.
+Use, adapt, and share the code under the [MIT License](LICENSE). When reporting a problem, include your PLAYMIND version, the affected launcher, and the steps to reproduce it. Pull requests are welcome.
 
-**Autoría y copyright de PLAYMIND © 2026 Noos de ElswynStudio.** Consulta los [avisos de componentes de terceros](THIRD_PARTY_NOTICES.md) para las fuentes y dependencias incluidas.
+**PLAYMIND © 2026 Noos de ElswynStudio.** [Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -1,4 +1,12 @@
-# Componentes de terceros
+# Third-party notices · Componentes de terceros
+
+PLAYMIND’s source code is released under the MIT License. Third-party components retain their own licenses and notices.
+
+- The bundled Dela Gothic One and M PLUS Rounded 1c fonts use the SIL Open Font License 1.1. Their full notices are in [OFL.txt](prototype/ui/fonts/OFL.txt).
+- The Windows package includes the editable source of `pystray` 0.19.5, licensed under LGPLv3, in `_internal/pystray`. License texts are in `Licencias`. You can edit that bundled copy or rebuild with a compatible modified library.
+- Other available Python notices are bundled in `Licencias`. The app uses Microsoft Edge WebView2. Launcher trademarks and game covers remain the property of their respective holders.
+
+## Español
 
 El código de PLAYMIND usa la licencia MIT. Los componentes de terceros conservan sus propios avisos y condiciones.
 

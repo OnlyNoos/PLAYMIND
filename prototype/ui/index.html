@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="art/icono-mesa-64.png">
 <link rel="stylesheet" href="app.css">
 <link rel="preload" as="image" href="art/reino-del-tablero.webp">
+<script src="locale.js"></script>
 </head>
 <body>
 <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -222,6 +223,14 @@
     </header>
     <div class="settings">
       <div class="panel">
+        <h2>Idioma</h2>
+        <label class="locale-setting"><span>Idioma de la aplicación</span>
+          <select id="opt-language">
+            <option value="auto">Automático (sistema o navegador)</option>
+            <option value="en" lang="en">English</option>
+            <option value="es" lang="es">Español</option>
+          </select>
+        </label>
         <h2>Qué recomiendo</h2>
         <label class="toggle"><input type="checkbox" id="opt-installed"><span>Solo juegos instalados</span></label>
         <label class="toggle"><input type="checkbox" id="opt-favs"><span>Usar mis favoritos de Steam</span></label>
@@ -253,11 +262,13 @@
         <p class="small">PLAYMIND guarda la elección, el intento de abrir la plataforma y tu confirmación. Cuando hay horas actualizadas, también valora el cambio tras una semana.</p>
         <div id="diag"></div>
       </div>
+      <footer class="studio-credit wide"><img src="art/noos-sello.png" width="27" height="27" alt=""><span>Creado por Noos de ElswynStudio</span></footer>
     </div>
   </section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="i18n.js"></script>
 <script src="dealer.js"></script>
 <script src="app.js"></script>
 <script src="roulette.js"></script>

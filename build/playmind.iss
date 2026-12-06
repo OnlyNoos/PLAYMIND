@@ -1,6 +1,6 @@
 ; PLAYMIND — instalador (Inno Setup 6). Lo compila build.ps1.
 #define AppName "PLAYMIND"
-#define AppVersion "0.8.0"
+#define AppVersion "0.9.0"
 #define AppExe "PLAYMIND.exe"
 
 [Setup]
@@ -12,7 +12,8 @@ AppPublisher=Noos de ElswynStudio
 AppPublisherURL=https://github.com/OnlyNoos/PLAYMIND
 AppSupportURL=https://github.com/OnlyNoos/PLAYMIND/issues
 AppUpdatesURL=https://github.com/OnlyNoos/PLAYMIND/releases
-AppComments=¿A qué jugamos hoy? Recomendaciones de tu propia biblioteca.
+AppComments={cm:AppSummary}
+LanguageDetectionMethod=uilanguage
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
@@ -31,11 +32,26 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
+[CustomMessages]
+en.AppSummary=Find something to play in your own game library.
+es.AppSummary=Encuentra a qué jugar en tu propia biblioteca.
+en.DesktopShortcut=Create a desktop shortcut
+es.DesktopShortcut=Crear un acceso directo en el escritorio
+en.Shortcuts=Shortcuts:
+es.Shortcuts=Accesos directos:
+en.StartOnLogin=Open PLAYMIND when Windows starts (in the system tray)
+es.StartOnLogin=Abrir PLAYMIND al iniciar Windows (en la bandeja)
+en.Startup=Startup:
+es.Startup=Inicio:
+en.LaunchPlaymind=Open PLAYMIND
+es.LaunchPlaymind=Abrir PLAYMIND
+
 [Tasks]
-Name: "desktopicon"; Description: "Crear un acceso directo en el escritorio"; GroupDescription: "Accesos directos:"
-Name: "autostart"; Description: "Abrir PLAYMIND al iniciar Windows (se queda en la bandeja)"; GroupDescription: "Inicio:"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:DesktopShortcut}"; GroupDescription: "{cm:Shortcuts}"
+Name: "autostart"; Description: "{cm:StartOnLogin}"; GroupDescription: "{cm:Startup}"; Flags: unchecked
 
 [Files]
 Source: "dist\PLAYMIND\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -48,7 +64,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; IconFilename: "{a
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#AppName}"; ValueData: """{app}\{#AppExe}"" --tray"; Flags: uninsdeletevalue; Tasks: autostart
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "Abrir PLAYMIND"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchPlaymind}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 Filename: "{cmd}"; Parameters: "/C taskkill /IM {#AppExe} /F"; Flags: runhidden; RunOnceId: "KillPlaymind"

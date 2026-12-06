@@ -624,3 +624,7 @@ input::placeholder { color: #ada0b9; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.locale-setting { display: grid; gap: .45rem; margin-bottom: 1rem; }
+.locale-setting select { width: min(100%, 24rem); }
+.studio-credit { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; opacity: .8; font-size: .82rem; padding: 0 .45rem; }
+.studio-credit img { opacity: .82; }

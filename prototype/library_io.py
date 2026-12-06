@@ -57,6 +57,7 @@ def steam_flags(path: Path) -> tuple[set, set, set]:
 # Estado persistente
 # ---------------------------------------------------------------------------
 EMPTY = {
+    "language": "auto",
     "opinions": {}, "explicit_prefs": {}, "tag_rules": {}, "blocked": [], "never_again": [],
     "replay_wanted": [], "not_interested": {}, "saved": [], "declared_played": [], "completed": [],
     "skip_today": {},            # appid -> epoch

@@ -51,8 +51,8 @@ function show(view) {
   });
   $$(".view").forEach((v) => v.classList.toggle("on", v.id === `view-${view}`));
   if (!loaded[view] && LOADERS[view]) { loaded[view] = true; LOADERS[view](); }
-  const line = { roulette: "Gira la ruleta. Lo que salga, se juega.", mood: "Dime cómo estás y te busco algo a tu medida.", library: "Aquí está todo. Sí, todo eso lo compraste tú.",
-    profile: "Esto es lo que he deducido. Si me equivoco, corrígeme.", settings: "Cuanto más me cuentes, mejor reparto." }[view];
+  const line = { roulette: t("Gira la ruleta. Lo que salga, se juega."), mood: t("Dime cómo estás y te busco algo a tu medida."), library: t("Aquí está todo. Sí, todo eso lo compraste tú."),
+    profile: t("Esto es lo que he deducido. Si me equivoco, corrígeme."), settings: t("Cuanto más me cuentes, mejor reparto.") }[view];
   if (line) say(line);
   window.scrollTo({ top: 0 });
 }
@@ -60,9 +60,9 @@ $$(".nav").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)
 
 /* ------------------------------------------------------------------ cartas */
 const SLOT = {
-  afinidad: { rank: "A", suit: "♠", cls: "a", name: "Tu apuesta segura" },
-  alternativa: { rank: "K", suit: "♦", cls: "k", name: "Una alternativa" },
-  descubrimiento: { rank: "JK", suit: "✦", cls: "joker", name: "El comodín" },
+  afinidad: { rank: "A", suit: "♠", cls: "a", name: t("Tu apuesta segura") },
+  alternativa: { rank: "K", suit: "♦", cls: "k", name: t("Una alternativa") },
+  descubrimiento: { rank: "JK", suit: "✦", cls: "joker", name: t("El comodín") },
 };
 const TILTS = ["-0.8deg", "0deg", "0.8deg"];
 const coverChoice = new Map();
@@ -94,36 +94,35 @@ function art(g, kind = "header") {
 }
 
 function hoursText(hours) {
-  if (hours === null || hours === undefined) return "Horas desconocidas";
-  if (hours === 0) return "Sin empezar";
-  return hours < 1 ? `${Math.round(hours * 60)} min jugados` : `${hours.toFixed(1).replace(".", ",")} h jugadas`;
+  if (hours === null || hours === undefined) return t("Horas desconocidas");
+  if (hours === 0) return t("Sin empezar");
+  return hours < 1 ? t("{0} min jugados", Math.round(hours * 60)) : t("{0} h jugadas", localeNumber.format(hours));
 }
 
 let shownIds = new Set();
 
 function card(rec, i, isNew) {
   const s = SLOT[rec.slot] || SLOT.alternativa;
-  const low = rec.label === "Exploratoria";
-  const hunch = rec.label === "Coincidencia parcial";
+  const low = rec.label === t("Exploratoria");
+  const hunch = rec.label === t("Coincidencia parcial");
   const ready = rec.launch_ready;
-  const availability = ready ? "Listo para jugar" : rec.installed === true ? "Instalado · sin ruta" :
-    rec.installed === false ? "Requiere instalación" : "Instalación sin verificar";
+  const availability = ready ? t("Listo para jugar") : rec.installed === true ? t("Instalado · sin ruta") :
+    rec.installed === false ? t("Requiere instalación") : t("Instalación sin verificar");
   const reasons = [
-    ...rec.warnings.filter((x) => /energía|atención|tiempo|sesión/i.test(x)).map((x) => h("li", { class: "warn" }, x)),
     ...rec.reasons.map((x) => h("li", {}, x)),
-    ...rec.now.filter((x) => !/instalado/i.test(x)).map((x) => h("li", { class: "now" }, x)),
-    ...rec.warnings.filter((x) => !/instalarlo|energía|atención|tiempo|sesión/i.test(x)).map((x) => h("li", { class: "warn" }, x)),
+    ...rec.warnings.filter((x) => x !== t("Tendrás que instalarlo.")).map((x) => h("li", { class: "warn" }, x)),
+    ...rec.now.filter((x) => x !== t("Ya está instalado: puedes empezar ahora.")).map((x) => h("li", { class: "now" }, x)),
   ];
   const menu = h("div", { class: "menu", id: `discard-${rec.id}` },
-    discardItem(rec, "skip_today", "Hoy no me apetece", "Mañana vuelve. No aprendo nada de esto."),
-    discardItem(rec, "not_interested", "No me interesa", "Aparecerá mucho menos."),
-    discardItem(rec, "already_played", "Ya lo he jugado", "Bajo su prioridad."),
-    discardItem(rec, "tried_disliked", "Lo probé y no me gustó", "Se retira y sus estilos pierden peso en tu perfil."),
+    discardItem(rec, "skip_today", t("Hoy no me apetece"), t("Mañana vuelve. No aprendo nada de esto.")),
+    discardItem(rec, "not_interested", t("No me interesa"), t("Aparecerá mucho menos.")),
+    discardItem(rec, "already_played", t("Ya lo he jugado"), t("Bajo su prioridad.")),
+    discardItem(rec, "tried_disliked", t("Lo probé y no me gustó"), t("Se retira y sus estilos pierden peso en tu perfil.")),
   );
   const discardBtn = h("button", {
     class: "linkbtn", "aria-controls": menu.id, "aria-expanded": "false",
     onclick: (e) => { e.stopPropagation(); toggleMenu(menu, discardBtn); },
-  }, "Descartar");
+  }, t("Descartar"));
   const el = h("article", { class: `card ${s.cls}${isNew ? " new" : ""}`, style: `--tilt:${TILTS[i % 3]}`, "data-id": rec.id },
     h("div", { class: "back", "aria-hidden": "true" }),
     h("div", { class: "index", "aria-hidden": "true" }, h("b", {}, s.rank), h("i", {}, s.suit)),
@@ -133,19 +132,19 @@ function card(rec, i, isNew) {
       h("h3", {}, rec.name),
       h("div", { class: "badges" },
         h("span", { class: `badge match${low ? " low" : ""}${hunch ? " hunch" : ""}`,
-          title: rec.personal_match ? "Basado en tu historial, opiniones o juegos relacionados" : "Con poca evidencia personal" }, rec.label),
+          title: rec.personal_match ? t("Basado en tu historial, opiniones o juegos relacionados") : t("Con poca evidencia personal") }, rec.label),
         h("span", { class: "badge" }, hoursText(rec.hours)),
         h("span", { class: `badge${ready ? " ready" : ""}` }, availability),
         (rec.platforms || []).map((p) => h("span", { class: "badge plat" }, p)),
       ),
       h("div", { class: "actions" },
-        h("button", { class: "btn small", disabled: rec.launch_available === false, onclick: () => play(rec, "hand") }, rec.launch_label || "Jugar"),
-        h("button", { class: "linkbtn", onclick: (e) => { DEALER.pop(e.currentTarget, "♥"); act(rec, "like"); } }, rec.played ? "Me gusta" : "Buena idea"),
-        h("button", { class: "linkbtn", onclick: (e) => { DEALER.pop(e.currentTarget, "★"); act(rec, "save"); } }, "Guardar"),
+        h("button", { class: "btn small", disabled: rec.launch_available === false, onclick: () => play(rec, "hand") }, rec.launch_label || t("Jugar")),
+        h("button", { class: "linkbtn", onclick: (e) => { DEALER.pop(e.currentTarget, "♥"); act(rec, "like"); } }, rec.played ? t("Me gusta") : t("Buena idea")),
+        h("button", { class: "linkbtn", onclick: (e) => { DEALER.pop(e.currentTarget, "★"); act(rec, "save"); } }, t("Guardar")),
         h("span", { class: "discard" }, discardBtn, menu),
       ),
       h("ul", { class: "reasons" }, reasons.slice(0, 2)),
-      reasons.length > 2 ? h("details", { class: "card-details" }, h("summary", {}, "Más motivos"),
+      reasons.length > 2 ? h("details", { class: "card-details" }, h("summary", {}, t("Más motivos")),
         h("ul", { class: "reasons" }, reasons.slice(2))) : null,
       sessionEditor(rec),
     ),
@@ -191,12 +190,12 @@ function renderContinue(c) {
   box.append(h("div", { class: "continue" },
     coin,
     h("div", { class: "txt" },
-      h("strong", {}, `Continuar con ${c.name}`),
-      h("small", {}, `Llevas ${String(c.hours_2wks.toFixed(1)).replace(".", ",")} h estas dos semanas. Va en serio.`)),
-    h("button", { class: "btn alt small", disabled: c.launch_available === false, onclick: () => play(c, "continue") }, c.launch_label || "Seguir jugando"),
-    h("button", { class: "linkbtn on-dark", title: "Mañana vuelve a aparecer", onclick: async () => {
+      h("strong", {}, t("Continuar con {0}", c.name)),
+      h("small", {}, t("Llevas {0} h estas dos semanas. Va en serio.", String(c.hours_2wks.toFixed(1)).replace(".", ",")))),
+    h("button", { class: "btn alt small", disabled: c.launch_available === false, onclick: () => play(c, "continue") }, c.launch_label || t("Seguir jugando")),
+    h("button", { class: "linkbtn on-dark", title: t("Mañana vuelve a aparecer"), onclick: async () => {
       await act(c, "skip_today"); renderContinue(null);
-    } }, "Hoy no"),
+    } }, t("Hoy no")),
   ));
   DEALER.coin(coin);
 }
@@ -210,18 +209,18 @@ function renderHand(data, { animate = true } = {}) {
   shownIds = new Set(data.recs.map((r) => r.id));
   hand.replaceChildren();
   if (!data.recs.length) {
-    const why = data.notices.length ? data.notices[data.notices.length - 1] : "Tu biblioteca está vacía.";
+    const why = data.notices.length ? data.notices[data.notices.length - 1] : t("Tu biblioteca está vacía.");
     const actions = [];
-    if (data.mode_unavailable && activeMood) actions.push(h("button", { class: "btn small", onclick: () => show("mood") }, "Cambiar compañía"));
-    if (data.excluded.ya_mostrado_en_sesion) actions.push(h("button", { class: "btn small alt", onclick: () => deal("reset") }, "Volver a ver cartas de esta sesión"));
-    if (data.excluded.sin_afinidad) actions.push(h("button", { class: "btn small alt", onclick: () => show("profile") }, "Ver mi perfil de gustos"));
-    if (data.only_installed) actions.push(h("button", { class: "btn small alt", onclick: () => show("settings") }, "Revisar el filtro global de instalación"));
+    if (data.mode_unavailable && activeMood) actions.push(h("button", { class: "btn small", onclick: () => show("mood") }, t("Cambiar compañía")));
+    if (data.excluded.ya_mostrado_en_sesion) actions.push(h("button", { class: "btn small alt", onclick: () => deal("reset") }, t("Volver a ver cartas de esta sesión")));
+    if (data.excluded.sin_afinidad) actions.push(h("button", { class: "btn small alt", onclick: () => show("profile") }, t("Ver mi perfil de gustos")));
+    if (data.only_installed) actions.push(h("button", { class: "btn small alt", onclick: () => show("settings") }, t("Revisar el filtro global de instalación")));
     else if (data.ready_only) actions.push(h("button", { class: "btn small alt", onclick: () => {
       setReadyOnly(false);
       deal("new");
-    } }, "Permitir juegos sin instalar"));
-    if (!actions.length) actions.push(h("button", { class: "btn small alt", onclick: () => show(activeMood ? "mood" : "library") }, activeMood ? "Ajustar Mood" : "Abrir Biblioteca"));
-    hand.append(h("div", { class: "empty" }, h("strong", {}, "No hay cartas con estos filtros."), why,
+    } }, t("Permitir juegos sin instalar")));
+    if (!actions.length) actions.push(h("button", { class: "btn small alt", onclick: () => show(activeMood ? "mood" : "library") }, activeMood ? t("Ajustar Mood") : t("Abrir Biblioteca")));
+    hand.append(h("div", { class: "empty" }, h("strong", {}, t("No hay cartas con estos filtros.")), why,
       h("div", { class: "empty-actions" }, actions)));
   } else {
     data.recs.forEach((r, i) => hand.append(card(r, i, !prev.has(r.id))));
@@ -239,15 +238,15 @@ function renderSessionFeedback(choice) {
   box.hidden = !choice;
   box.replaceChildren();
   if (!choice) return;
-  const buttons = [["played", "Sí"], ["did_not_play", "No"], ["dismissed", "Omitir"]];
-  box.append(h("strong", {}, `¿Llegaste a jugar a ${choice.name}?`),
+  const buttons = [["played", t("Sí")], ["did_not_play", t("No")], ["dismissed", t("Omitir")]];
+  box.append(h("strong", {}, t("¿Llegaste a jugar a {0}?", choice.name)),
     h("div", { class: "feedback-buttons" }, buttons.map(([answer, label]) => h("button", {
       class: "linkbtn", onclick: async () => {
         try {
           await api("/api/feedback", { id: choice.id, t: choice.t, answer });
           renderSessionFeedback(null);
           loaded.settings = false;
-          if (answer !== "dismissed") toast("Respuesta guardada.");
+          if (answer !== "dismissed") toast(t("Respuesta guardada."));
         } catch (e) { showError(e); }
       },
     }, label))));
@@ -290,9 +289,9 @@ async function deal(mode = "new") {
     const { value: data, error } = await request;
     if (error) throw error;
     await shuffling.stop();
-    $("#decide-sub").textContent = data.ready_only ? "Una mano de juegos instalados para esta sesión."
-      : moodAtRequest ? "Una mano repartida según tu ánimo de hoy."
-      : "Tres cartas de tu biblioteca para elegir tu próxima partida.";
+    $("#decide-sub").textContent = data.ready_only ? t("Una mano de juegos instalados para esta sesión.")
+      : moodAtRequest ? t("Una mano repartida según tu ánimo de hoy.")
+      : t("Tres cartas de tu biblioteca para elegir tu próxima partida.");
     renderHand(data);                              // …y reparte
     if (data.partial) watchFirstSync(true);
   } catch (e) {
@@ -327,9 +326,9 @@ $("#q-installed").addEventListener("change", (e) => {
 function showError(e) {
   if (e.code === "no_library") {
     if (e.can_sync) { syncScreen(); return; }
-    $("#hand").replaceChildren(h("div", { class: "empty" }, h("strong", {}, "Aún no conozco tu biblioteca."),
-      "Abre una consola en la carpeta spike y ejecuta: python spike.py. Después recarga esta página."));
-    say("Sin biblioteca no hay baraja. Pásate por el spike y vuelve.");
+    $("#hand").replaceChildren(h("div", { class: "empty" }, h("strong", {}, t("Aún no conozco tu biblioteca.")),
+      t("Abre una consola en la carpeta spike y ejecuta: python spike.py. Después recarga esta página.")));
+    say(t("Sin biblioteca no hay baraja. Pásate por el spike y vuelve."));
   } else {
     toast(e.message);
   }
@@ -353,13 +352,13 @@ function watchFirstSync(preview, onProgress = () => {}) {
 
 function syncScreen() {
   const bar = h("div", { class: "sync-bar" }, h("i", { style: "width:2%" }));
-  const msg = h("p", { class: "sync-msg" }, "Preparando…");
+  const msg = h("p", { class: "sync-msg" }, t("Preparando…"));
   $("#continue").replaceChildren();
   $("#hand").replaceChildren(h("div", { class: "empty sync" },
-    h("strong", {}, "Barajando tu biblioteca por primera vez"),
-    "Leo Steam, Epic, GOG, Ubisoft y Riot en tu PC y consulto la tienda de Steam para conocer cada juego. "
-    + "Tarda unos minutos solo esta vez; después, segundos.", bar, msg));
-  say("Dame un momento. Estoy contando tus juegos… son muchos, ¿eh?");
+    h("strong", {}, t("Barajando tu biblioteca por primera vez")),
+    t("Leo Steam, Epic, GOG, Ubisoft y Riot en tu PC y consulto la tienda de Steam para conocer cada juego. ")
+    + t("Tarda unos minutos solo esta vez; después, segundos."), bar, msg));
+  say(t("Dame un momento. Estoy contando tus juegos… son muchos, ¿eh?"));
   watchFirstSync(false, (st) => {
     bar.firstChild.style.width = `${Math.max(2, st.progress || 0)}%`;
     msg.textContent = st.message || "";
@@ -368,7 +367,7 @@ function syncScreen() {
 
 async function watchSync(onTick, dealWhenDone = false) {
   clearTimeout(syncTimer);
-  let st = await api("/api/sync").catch(() => ({ state: "error", message: "No responde." }));
+  let st = await api("/api/sync").catch(() => ({ state: "error", message: t("No responde.") }));
   if (st.state === "idle") st = await api("/api/sync", {});
   onTick(st);
   if (st.state === "running") { syncTimer = setTimeout(() => watchSync(onTick, dealWhenDone), 1500); return; }
@@ -376,7 +375,7 @@ async function watchSync(onTick, dealWhenDone = false) {
     Object.keys(loaded).forEach((k) => { loaded[k] = false; });
     if (dealWhenDone) deal("new");
   }
-  if (st.state === "error") toast(st.message || "No he podido leer tu biblioteca.");
+  if (st.state === "error") toast(st.message || t("No he podido leer tu biblioteca."));
 }
 
 async function act(rec, action, origin = "legacy") {
@@ -450,7 +449,7 @@ async function loadLibrary() {
     LIB = d.games;
     const c = d.counts;
     const plats = Object.entries(d.platforms || {}).sort((a, b) => b[1] - a[1]);
-    $("#lib-sub").textContent = `${c.total} juegos en ${plats.length} plataformas. ${c.unplayed} sin empezar, ${c.installed} instalados y ${c.favorites} favoritos.`;
+    $("#lib-sub").textContent = t("{0} juegos en {1} plataformas. {2} sin empezar, {3} instalados y {4} favoritos.", c.total, plats.length, c.unplayed, c.installed, c.favorites);
     const box = $(".filters", $("#view-library"));
     $$(".chip.plat-f", box).forEach((x) => x.remove());
     plats.filter(([, n]) => n > 0).forEach(([p, n]) => {
@@ -485,42 +484,42 @@ function renderLibrary() {
   const list = LIB.filter(libMatches);
   const grid = $("#lib-grid");
   grid.replaceChildren(...list.slice(0, libLimit).map(tile));
-  if (!list.length) grid.append(h("div", { class: "empty" }, h("strong", {}, "Nada por aquí."), "Prueba con otra búsqueda u otro filtro."));
-  $("#lib-count").textContent = list.length === 1 ? "1 juego" : `${Math.min(list.length, libLimit)} de ${list.length} juegos`;
+  if (!list.length) grid.append(h("div", { class: "empty" }, h("strong", {}, t("Nada por aquí.")), t("Prueba con otra búsqueda u otro filtro.")));
+  $("#lib-count").textContent = list.length === 1 ? t("1 juego") : t("{0} de {1} juegos", Math.min(list.length, libLimit), list.length);
   $("#lib-more").hidden = list.length <= libLimit;
 }
 
 function tile(g) {
   const flags = [...new Set(g.flags.map((f) => FLAG[f]).filter(Boolean))].join(" ");
   const actions = h("div", { class: "tile-actions", hidden: true },
-    h("button", { class: "btn small", disabled: g.launch_available === false, onclick: () => play(g, "library") }, g.launch_label || "Jugar"),
-    tileBtn(g, "favorite", "Favorito"), tileBtn(g, "like", "Me gusta"), tileBtn(g, "tried_disliked", "No me gustó"),
-    tileBtn(g, "completed", "Terminado"), tileBtn(g, "save", "Guardar"),
-    g.flags.includes("blocked") ? tileBtn(g, "unblock", "Desbloquear") : tileBtn(g, "block", "Bloquear"),
+    h("button", { class: "btn small", disabled: g.launch_available === false, onclick: () => play(g, "library") }, g.launch_label || t("Jugar")),
+    tileBtn(g, "favorite", t("Favorito")), tileBtn(g, "like", t("Me gusta")), tileBtn(g, "tried_disliked", t("No me gustó")),
+    tileBtn(g, "completed", t("Terminado")), tileBtn(g, "save", t("Guardar")),
+    g.flags.includes("blocked") ? tileBtn(g, "unblock", t("Desbloquear")) : tileBtn(g, "block", t("Bloquear")),
     sessionEditor(g),
   );
   const header = h("button", { class: "tile-header", "aria-expanded": "false" },
     art(g, "header"),
     h("div", { class: "meta" }, h("strong", { title: g.name }, g.name),
-      h("small", {}, flags ? h("span", { class: "flag" }, flags) : null, hoursText(g.hours), g.installed ? ", instalado" : ""),
+      h("small", {}, flags ? h("span", { class: "flag" }, flags) : null, hoursText(g.hours), g.installed ? t(", instalado") : ""),
       h("small", { class: "plats" }, (g.platforms || []).join(", "))));
-  const t = h("article", { class: "tile" }, header, actions);
+  const tileElement = h("article", { class: "tile" }, header, actions);
   header.addEventListener("click", () => {
     const open = actions.hidden;
     actions.hidden = !open;
-    t.classList.toggle("open", open);
+    tileElement.classList.toggle("open", open);
     header.setAttribute("aria-expanded", String(open));
   });
-  return t;
+  return tileElement;
 }
 
 function sessionEditor(game) {
   const saved = game.session_profile || {};
-  const minutes = h("input", { type: "number", min: 5, max: 360, inputmode: "numeric", placeholder: "Sin ajustar", value: saved.minutes ?? "" });
-  const options = [["", "Según etiquetas"], ["light", "Ligera"], ["medium", "Media"], ["heavy", "Intensa"]];
+  const minutes = h("input", { type: "number", min: 5, max: 360, inputmode: "numeric", placeholder: t("Sin ajustar"), value: saved.minutes ?? "" });
+  const options = [["", t("Según etiquetas")], ["light", t("Ligera")], ["medium", t("Media")], ["heavy", t("Intensa")]];
   const effort = h("select", {}, options.map(([value, name]) => h("option", { value, selected: value === (saved.effort || "") }, name)));
-  const hint = h("small", { class: "session-hint", "aria-live": "polite" }, "Tu sesión habitual de juego. Afecta a las próximas manos.");
-  const save = h("button", { class: "btn small alt", type: "submit" }, "Guardar ficha");
+  const hint = h("small", { class: "session-hint", "aria-live": "polite" }, t("Tu sesión habitual de juego. Afecta a las próximas manos."));
+  const save = h("button", { class: "btn small alt", type: "submit" }, t("Guardar ficha"));
   const form = h("form", { class: "session-form", onsubmit: async (e) => {
     e.preventDefault();
     save.disabled = true;
@@ -528,11 +527,11 @@ function sessionEditor(game) {
       game.session_profile = await api("/api/session-profile", { id: game.id, minutes: minutes.value ? Number(minutes.value) : null, effort: effort.value });
       const tileGame = LIB.find((item) => item.id === game.id);
       if (tileGame) tileGame.session_profile = game.session_profile;
-      hint.textContent = game.session_profile.minutes || game.session_profile.effort ? "Ficha personal guardada." : "Ficha personal borrada.";
+      hint.textContent = game.session_profile.minutes || game.session_profile.effort ? t("Ficha personal guardada.") : t("Ficha personal borrada.");
     } catch (error) { showError(error); }
     finally { save.disabled = false; }
-  } }, h("label", {}, "Minutos por sesión", minutes), h("label", {}, "Exigencia", effort), hint, save);
-  return h("details", { class: "session-editor" }, h("summary", {}, "Ajustar sesión del juego"), form);
+  } }, h("label", {}, t("Minutos por sesión"), minutes), h("label", {}, t("Exigencia"), effort), hint, save);
+  return h("details", { class: "session-editor" }, h("summary", {}, t("Ajustar sesión del juego")), form);
 }
 
 function tileBtn(g, action, label) {
@@ -558,39 +557,39 @@ $$(".filters .chip[data-f]").forEach((b) => b.addEventListener("click", () => se
 $("#lib-more").addEventListener("click", () => { libLimit += 60; renderLibrary(); });
 
 /* ------------------------------------------------------------------ perfil */
-const SHORT = { exploracion: "Explorar", combate: "Combate", construccion: "Construir", gestion: "Gestión", narrativa: "Historia",
-  supervivencia: "Sobrevivir", puzle: "Puzles", competitividad: "Competir", cooperacion: "Cooperar", creatividad: "Crear",
-  progresion: "Progresión", relajacion: "Relax" };
-const PREFS = [["", "Lo que diga el mapa"], ["love", "Me encanta"], ["like", "Me gusta"], ["dislike", "No mucho"], ["hate", "Lo odio"]];
+const SHORT = { exploracion: t("Explorar"), combate: t("Combate"), construccion: t("Construir"), gestion: t("Gestión"), narrativa: t("Historia"),
+  supervivencia: t("Sobrevivir"), puzle: t("Puzles"), competitividad: t("Competir"), cooperacion: t("Cooperar"), creatividad: t("Crear"),
+  progresion: t("Progresión"), relajacion: t("Relax") };
+const PREFS = [["", t("Lo que diga el mapa")], ["love", t("Me encanta")], ["like", t("Me gusta")], ["dislike", t("No mucho")], ["hate", t("Lo odio")]];
 const NS = "http://www.w3.org/2000/svg";
 const s = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
 
 async function loadProfile() {
   try {
     const p = await api("/api/profile");
-    $("#prof-sub").textContent = `${p.evidence} juegos aportan señales. ${p.reference_count} sirven de referencia para buscar parecidos.`
-      + (p.unclassified ? ` ${p.unclassified} siguen sin clasificar.` : "");
+    $("#prof-sub").textContent = t("{0} juegos aportan señales. {1} sirven de referencia para buscar parecidos.", p.evidence, p.reference_count)
+      + (p.unclassified ? t(" {0} siguen sin clasificar.", p.unclassified) : "");
     drawRadar(p.dims);
     $("#favs-sub").textContent = p.favorites_total
-      ? `${p.favorites_total} favoritos. Los que ya jugaste pesan más al buscar parecidos.`
-      : "Marca favoritos en Steam o en la Biblioteca: son lo que más me enseña.";
+      ? t("{0} favoritos. Los que ya jugaste pesan más al buscar parecidos.", p.favorites_total)
+      : t("Marca favoritos en Steam o en la Biblioteca: son lo que más me enseña.");
     $("#favs").replaceChildren(...p.favorites.map((f) => h("span", { class: "tag fav" }, `★ ${f.name}`)));
     $("#most-played").replaceChildren(...(p.most_played.length ? p.most_played.map((g) =>
-      h("span", { class: "tag" }, `${g.name} · ${Math.round(g.hours).toLocaleString("es-ES")} h`))
-      : [h("span", { class: "small" }, "Aún no tengo horas registradas que pueda usar.")]));
+      h("span", { class: "tag" }, `${g.name} · ${localeNumber.format(Math.round(g.hours))} h`))
+      : [h("span", { class: "small" }, t("Aún no tengo horas registradas que pueda usar."))]));
     $("#taste-collections").replaceChildren(...(p.taste_collections.length ? p.taste_collections.map((name) =>
-      h("span", { class: "tag" }, name)) : [h("span", { class: "small" }, "Aparecerán cuando haya varios juegos jugados y valorados en la misma colección.")]));
+      h("span", { class: "tag" }, name)) : [h("span", { class: "small" }, t("Aparecerán cuando haya varios juegos jugados y valorados en la misma colección."))]));
     $("#hunches").replaceChildren(...(p.hunches.length ? p.hunches.map((t) => h("span", { class: "tag hunch" }, t))
-      : [h("span", { class: "small" }, "Necesito favoritos o juegos con horas para intuir algo.")]));
+      : [h("span", { class: "small" }, t("Necesito favoritos o juegos con horas para intuir algo."))]));
     $("#momentum").hidden = !p.momentum;
-    $("#momentum").textContent = p.momentum ? `Estas dos semanas vas a tope con ${p.momentum}: lo tengo en cuenta para lo que te apetece ahora.` : "";
-    $("#likes").replaceChildren(...(p.likes.length ? p.likes.map((t) => h("span", { class: "tag" }, t)) : [h("span", { class: "small" }, "Todavía nada claro.")]));
-    $("#dislikes").replaceChildren(...(p.dislikes.length ? p.dislikes.map((t) => h("span", { class: "tag minus" }, t)) : [h("span", { class: "small" }, "Nada destacable.")]));
+    $("#momentum").textContent = p.momentum ? t("Estas dos semanas vas a tope con {0}: lo tengo en cuenta para lo que te apetece ahora.", p.momentum) : "";
+    $("#likes").replaceChildren(...(p.likes.length ? p.likes.map((t) => h("span", { class: "tag" }, t)) : [h("span", { class: "small" }, t("Todavía nada claro."))]));
+    $("#dislikes").replaceChildren(...(p.dislikes.length ? p.dislikes.map((t) => h("span", { class: "tag minus" }, t)) : [h("span", { class: "small" }, t("Nada destacable."))]));
     $("#prefs").replaceChildren(...p.dims.map((d) => {
-      const sel = h("select", { "aria-label": `Preferencia sobre ${SHORT[d.key]}` }, PREFS.map(([v, l]) => h("option", { value: v, selected: (d.pref || "") === v }, l)));
+      const sel = h("select", { "aria-label": t("Preferencia sobre {0}", SHORT[d.key]) }, PREFS.map(([v, l]) => h("option", { value: v, selected: (d.pref || "") === v }, l)));
       sel.addEventListener("change", async () => {
         await api("/api/settings", { explicit_prefs: { [d.key]: sel.value || "quitar" } });
-        toast("Preferencia guardada."); loadProfile();
+        toast(t("Preferencia guardada.")); loadProfile();
       });
       return h("div", { class: "pref-row" }, h("span", {}, SHORT[d.key]), sel);
     }));
@@ -642,38 +641,38 @@ $("#opt-installed").addEventListener("change", async (e) => {
     await api("/api/settings", { only_installed: input.checked });
     loaded.roulette = false;
     deal("new");
-    toast("Filtro guardado.");
+    toast(t("Filtro guardado."));
   } catch (error) {
     input.checked = !input.checked;
     showError(error);
   }
 });
-$("#opt-favs").addEventListener("change", async (e) => { await api("/api/settings", { use_steam_favorites: e.target.checked }); toast("Hecho."); });
+$("#opt-favs").addEventListener("change", async (e) => { await api("/api/settings", { use_steam_favorites: e.target.checked }); toast(t("Hecho.")); });
 $("#resync").addEventListener("click", () => {
   const btn = $("#resync"), out = $("#resync-status");
   btn.disabled = true;
   watchSync((st) => {
-    out.textContent = st.state === "unavailable" ? "En la versión de navegador, ejecuta el spike." : (st.message || "");
+    out.textContent = st.state === "unavailable" ? t("En la versión de navegador, ejecuta el spike.") : (st.message || "");
     if (st.state !== "running") btn.disabled = false;
   });
 });
-$("#opt-anim").addEventListener("change", (e) => { FX.set("anim", e.target.checked); toast(e.target.checked ? "Animaciones activadas." : "Animaciones desactivadas."); });
+$("#opt-anim").addEventListener("change", (e) => { FX.set("anim", e.target.checked); toast(e.target.checked ? t("Animaciones activadas.") : t("Animaciones desactivadas.")); });
 $("#opt-sound").addEventListener("change", (e) => { FX.set("sound", e.target.checked); if (e.target.checked) SFX.chip(); });
-$("#opt-clock").addEventListener("change", async (e) => { await api("/api/settings", { use_clock: e.target.checked }); toast("Hecho."); });
+$("#opt-clock").addEventListener("change", async (e) => { await api("/api/settings", { use_clock: e.target.checked }); toast(t("Hecho.")); });
 $("#rule-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const st = await api("/api/settings", { tag_rules: { [f.get("tag").trim()]: f.get("rule") } });
-  e.target.reset(); renderRules(st.tag_rules); toast("Regla añadida.");
+  e.target.reset(); renderRules(st.tag_rules); toast(t("Regla añadida."));
 });
 
 function renderRules(rules) {
   const entries = Object.entries(rules);
-  $("#rules").replaceChildren(...(entries.length ? entries.map(([t, r]) => h("span", { class: `tag${r === "never" ? " minus" : ""}` },
-    `${t} (${r === "never" ? "nunca" : "menos"})`,
-    h("button", { "aria-label": `Quitar la regla de ${t}`, onclick: async () => {
-      const st = await api("/api/settings", { tag_rules: { [t]: "quitar" } }); renderRules(st.tag_rules);
-    } }, "×"))) : [h("span", { class: "small" }, "Sin reglas.")]));
+  $("#rules").replaceChildren(...(entries.length ? entries.map(([tag, r]) => h("span", { class: `tag${r === "never" ? " minus" : ""}` },
+    `${tag} (${r === "never" ? t("nunca") : t("menos")})`,
+    h("button", { "aria-label": t("Quitar la regla de {0}", tag), onclick: async () => {
+      const st = await api("/api/settings", { tag_rules: { [tag]: "quitar" } }); renderRules(st.tag_rules);
+    } }, "×"))) : [h("span", { class: "small" }, t("Sin reglas."))]));
 }
 
 function renderOnboarding(list) {
@@ -683,29 +682,29 @@ function renderOnboarding(list) {
     const paint = () => {
       const fav = /^favorite/.test(g.opinion || "");
       stamp.className = "stamp" + (fav ? " fav" : /disliked/.test(g.opinion || "") ? " no" : "");
-      stamp.textContent = fav ? "Favorito" : /disliked/.test(g.opinion || "") ? "No me gustó" : "";
+      stamp.textContent = fav ? t("Favorito") : /disliked/.test(g.opinion || "") ? t("No me gustó") : "";
       stamp.hidden = !stamp.textContent;
     };
     paint();
-    const t = h("button", { class: "tile", onclick: async () => {
+    const tile = h("button", { class: "tile", onclick: async () => {
       const next = cycle[g.opinion] || "favorite";
       if (next === "none") { g.opinion = null; await api("/api/act", { id: g.id, action: "clear_opinion" }); }
       else { await api("/api/act", { id: g.id, action: next }); g.opinion = next; }
       paint(); loaded.profile = false;
     } }, art(g, "header"), h("div", { class: "meta" }, h("strong", {}, g.name), h("small", {}, hoursText(g.hours))), stamp);
-    return t;
+    return tile;
   }));
 }
 
 function renderDiag(d) {
   const box = $("#diag");
-  if (!d.choices.length) { box.replaceChildren(h("p", { class: "small" }, "Aún no has elegido ninguna recomendación. Pulsa «Jugar» en una carta y empezaré a medir.")); return; }
-  const label = { confirmado: ["Confirmaste que jugaste", "ok"], no_confirmado: ["Dijiste que no jugaste", "bad"],
-    exito: ["Aumentaron las horas", "ok"], intento: ["Lo probaste", ""], no_jugado: ["Sin aumento de horas", "bad"],
-    pendiente: ["Esperando una semana", ""], falta_actualizar: ["Horas pendientes de sincronizar", ""], desconocido: ["Sin datos", ""] };
-  const origins = { hand: "Mano", roulette: "Ruleta", continue: "Continuar", library: "Biblioteca", legacy: "Historial anterior" };
+  if (!d.choices.length) { box.replaceChildren(h("p", { class: "small" }, t("Aún no has elegido ninguna recomendación. Pulsa «Jugar» en una carta y empezaré a medir."))); return; }
+  const label = { confirmado: [t("Confirmaste que jugaste"), "ok"], no_confirmado: [t("Dijiste que no jugaste"), "bad"],
+    exito: [t("Aumentaron las horas"), "ok"], intento: [t("Lo probaste"), ""], no_jugado: [t("Sin aumento de horas"), "bad"],
+    pendiente: [t("Esperando una semana"), ""], falta_actualizar: [t("Horas pendientes de sincronizar"), ""], desconocido: [t("Sin datos"), ""] };
+  const origins = { hand: t("Mano"), roulette: t("Ruleta"), continue: t("Continuar"), library: t("Biblioteca"), legacy: t("Historial anterior") };
   box.replaceChildren(
-    h("p", {}, `${d.suggestion_choices} elecciones desde una sugerencia · ${d.launcher_requests} solicitudes de apertura aceptadas por el sistema.`),
+    h("p", {}, t("{0} elecciones desde una sugerencia · {1} solicitudes de apertura aceptadas por el sistema.", d.suggestion_choices, d.launcher_requests)),
     h("table", {}, h("tbody", {}, d.choices.slice(0, 15).map((c) => h("tr", {},
       h("td", {}, c.date), h("td", {}, c.name, h("small", { class: "diag-origin" }, origins[c.origin])),
       h("td", { class: (label[c.outcome] || [])[1] || "" }, (label[c.outcome] || [c.outcome])[0]))))),
@@ -742,4 +741,30 @@ function resumePlaymind() {
   deal("open");
 }
 
+const languageSelect = $("#opt-language");
+languageSelect.value = localeSettings.preference;
+languageSelect.addEventListener("change", async () => {
+  languageSelect.disabled = true;
+  try {
+    const state = await api("/api/language", { preference: languageSelect.value });
+    localeSettings.preference = state.preference;
+    if (state.language !== appLanguage) {
+      toast(t("Cambiando idioma…"));
+      sessionStorage.setItem("playmind.returnToSettings", "1");
+      location.reload();
+      return;
+    }
+    toast(t("Hecho."));
+  } catch {
+    languageSelect.value = localeSettings.preference;
+    toast(t("No he podido guardar el idioma."));
+  }
+  languageSelect.disabled = false;
+});
+
+if (sessionStorage.getItem("playmind.returnToSettings") === "1") {
+  sessionStorage.removeItem("playmind.returnToSettings");
+  show("settings");
+  languageSelect.focus();
+}
 deal("open");
